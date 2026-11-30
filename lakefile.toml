@@ -1,0 +1,23 @@
+name = "climb_to_a_square"
+version = "0.1.0"
+defaultTargets = ["ClimbToSquare", "ClimbToSquare.PaperDraft2", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ClimbToSquare"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
