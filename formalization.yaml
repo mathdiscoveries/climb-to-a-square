@@ -30,8 +30,7 @@ sources:
       repository; 155/155 audited declarations in the companion verification archive's
       ClimbToSquare.VerifyDraft2). Extended compute-scale censuses below 100,001^2 are
       separated as external certificates in Section 4 of the companion paper; Conjecture 6
-      (universal landing on perfect squares) remains open. Generated and checked by AI
-      research agents built and directed by Tyler B. Hughes. No human mathematician has yet
+      (universal landing on perfect squares) remains open. Generated and checked by AI systems built and directed by Tyler B. Hughes. No human mathematician has yet
       refereed the proof.
   - title: "OEIS A094761: a(n) = n + (n - floor(sqrt(n))^2) (Brocard 1904, Mathieu 1905, Mathar 2009, Wenders 2012, Putnam 1991)"
     authors:
@@ -79,15 +78,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5/5 proved main results and the full abstract inventory against the Google-formalized Lean library and companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization; an independent blind cross-family OpenAI Codex audit verified statement fidelity of all 5/5 proved main results and the full abstract inventory against the Google-formalized Lean library and companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization with an O(1)-thunk-depth reflected block-jump engine."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on any of the 5 proved main results or 5 proved abstract claims (extended external compute-scale censuses below 100,001^2 are separated in Section 4 as Cert Only, and Conjecture 6 on universal landing remains explicitly open)."
