@@ -1,27 +1,34 @@
-# The Climb to a Square: Structural Dynamics, No Periodic Branch Patterns, and Verification Below $100{,}001^2$
+# The Climb to a Square: Structural Dynamics, No Periodic Branch Patterns, and Verification Below 100,001^2
 
-Pure-kernel Lean 4.35 + Mathlib formalization covering **all 5 of 5 proved main results (100%)** and **all 5 of 5 proved abstract claims (100%)** for the square-excess map $T(n) = n + d + 1 = 2n + 1 - \lfloor \sqrt{n} \rfloor^2$ (`98` compared theorems in `Challenge.lean` / `Solution.lean`; `155/155` axiom-audited public declarations in the companion manuscript's verification archive at mathdiscoveries.org, zero `sorry` in `Solution.lean`, zero `native_decide`, standard axioms `propext`, `Classical.choice`, and `Quot.sound` only).
+Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
-- **Companion preprint, interactive Lean 4 Proof Blueprint, and verification archive:** https://mathdiscoveries.org/results/climb-to-a-square
-- **Author:** Tyler B. Hughes (AI-assisted mathematical research and formalization; unrefereed)
+- **Author / Maintainer:** Tyler B. Hughes
+- **Companion page:** https://mathdiscoveries.org/results/climb-to-a-square
+- **Repository:** https://github.com/mathdiscoveries/climb-to-a-square
+- **License:** Apache-2.0
 
-## Highlights
+## Coverage and Trust Boundary
 
-- **Monotonicity, unique door, growing clock, and Brocard shift (`paper_prop1_structure`, `isSquare_step_iff`, `toClock_step`, `conjecture_iff_brocard_hits_sq_add_one_pos`, `twiceStep_eternal_orbit`):** $T(n) > n$ has no cycles, lands on a square iff $n = s(s+1) \mapsto (s+1)^2$, conjugates to the growing clock $(h, m) = (d+1, 2s+1)$, and shifts to Brocard's 1904 walk $W(n) = n + d$ via $T(x) + 1 = W(x + 1)$ off shifted squares, while $W$ and $n + d + 2$ never land from non-squares and $n + 2d$ (OEIS A094766) admits eternal quadratic orbits.
-- **Injectivity, chain decomposition, and block census (`paper_prop2_chains_blocks`, `step_injective`, `not_mem_range_step_iff`, `block_exit_conservation`, `landing_sq_injective`):** $T$ is injective with non-images $\{r^2 - 1 : r \ge 1\}$ (matching M. Wenders 2012 / Mathar, OEIS A094761, via $T(n) = W(n) + 1$); exactly $s + 1$ chains traverse block $B_s = [s^2, (s+1)^2)$ with unique even-excess entries and one unique odd-part index, and the induced square-to-next-square map $N$ is injective.
-- **One-block law and infinite families (`paper_prop3_exact_families`, `one_block_law`, `family_mersenne`, `family_pow2_sub_two`, `family_deficit_source`):** $s^2 + d$ reaches $(s+1)^2$ iff $(d+1) 2^j = s + 1$ (so $N(t) = t+1 \iff t + 1 = 2^k$), plus exact first landings $N(2^k - 2) = 2^k + 1$ ($2k + 2$ steps) and $(2^k - k)^2 - 1 \to (2^k - 1)^2$ ($k$ steps) for all $k \ge 2$.
-- **No eventually periodic branch patterns (`paper_thm4_no_periodic_branch_pattern`, `no_eventually_periodic_block_pattern`, `no_periodic_clock_pattern`, `no_eternal_affine_family`):** Unconditional all-lengths exclusion ($P \ge 1$) of eventually periodic block-doubling exponent sequences and eternal affine families $h = \alpha m + \beta$ along periodic branch patterns.
-- **Pure-kernel reflected block-jump verification (`paper_prop5_kernel_verification`, `all_lt_10000_land`, `slow_start_2602`, `slow_start_sq_51`, `example_record_sq_18`):** Zero-`native_decide` kernel certification that every $0 \le n < 10{,}000$ lands, slow start $2{,}602 \to 39{,}252^2$ takes exact $78{,}220$ steps ($51^2$ in $78{,}221$), square start $18^2 \to 1{,}362^2$ takes $2{,}660$ steps, plus worked climbs from $2, 3, 5, 7, 15$, doors $1$–$7$, six timed square landings along the chain from $0$ through $70^2$, and Brocard's first $20$ steps from $7$.
+- **Main claims:** All 5 of 5 proved main results of version 3 (Propositions 1, 2, 3, Theorem 4, and Proposition 5) are proved unconditionally in pure-kernel Lean 4.35 + Mathlib (`29` compared headline theorems prepared in `comparator.json` for Palomar Comparator verification against `Challenge.lean` on submission; Comparator verification remains pending, no Comparator report is pinned in this package, and `Solution.lean` and `comparator.json` are excluded from `receipt.json` `inputs_sha256`; `Challenge.lean` intentionally contains `29` `sorry` placeholders for the 29 compared theorems plus `1` proved helper lemma `blockWrapExp_exists` by design, whereas `Solution.lean` and the `147` public theorems and lemmas explicitly listed in `ClimbToSquare/Verify.lean` use no `sorry`, no `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`; `ClimbToSquare/Sanity.lean` holds separate calibration and hypothesis-satisfiability tests).
+- **Open and external statements:** Conjecture 6 (`ClimbToSquareConjecture`: every natural number eventually reaches a perfect square, together with its statistical companions) remains open. Proposition 7 (extended external compute-scale censuses below `100,001^2` and empirical `1/x` survival tail) is an external computation not formalized in Lean.
 
-## Verification
+## Build and Check
 
-```sh
-lake build Challenge Solution
+```bash
+lake build ClimbToSquare ClimbToSquare.Verify ClimbToSquare.Sanity Challenge Solution
 ```
-
-Conjecture 6 (`ClimbToSquareConjecture`: every $n \ge 0$ eventually reaches a perfect square) remains open. Extended compute-scale censuses below $100{,}001^2$ are separated as external certificates in the companion manuscript. No human mathematician has yet refereed the proof.
 
 ## Prior Work and Antecedents
 
-- **OEIS Foundation Inc., Henri Brocard, Emile Mathieu, Richard J. Mathar, Maon Wenders**, *"OEIS A094761: a(n) = n + (n - floor(sqrt(n))^2) (Brocard 1904, Mathieu 1905, Mathar 2009, Wenders 2012, Putnam 1991)"* ([OEIS A094761](https://oeis.org/A094761)) — Documents Brocard's 1904 Question 2837 (and the 1991 Putnam parity non-landing fact) for W(n) = n + d, Mathieu's 1905 statement, Mathar's 2009 conjecture, and Maon Wenders's 2012 proof of the missing values (matching not_mem_range_step_iff under T(n) = W(n) + 1 with 0 additionally missing).
-- **OEIS Foundation Inc., Robert Israel**, *"OEIS A094766: Iteration n -> n + 2*(n - floor(sqrt(n))^2) and eternal quadratic trajectories"* ([OEIS A094766](https://oeis.org/A094766)) — Documents R. Israel's eternal quadratic trajectories for n -> n + 2d, independently formalized in twiceStep_eternal_orbit and twiceStep_eternal_never_square as contrast to Theorem 4.
+- **OEIS Foundation Inc., Henri Brocard, Emile Mathieu, Richard J. Mathar, Maon Wenders**, *"OEIS A094761: a(n) = n + (n - floor(sqrt(n))^2) (Brocard 1904, Mathieu 1905, Mathar 2009, Wenders 2012, Putnam 1991)"* ([OEIS A094761](https://oeis.org/A094761), [OEIS A094764](https://oeis.org/A094764)) — Documents Brocard's 1904 Question 2837 for W(n) = n + d, Mathieu's 1905 statement, Mathar's 2009 conjecture, and M. Wenders's 2012 proof of the missing values (matching `not_mem_range_step_iff` under T(n) = W(n) + 1 with 0 additionally missing).
+- **OEIS Foundation Inc., Robert Israel**, *"OEIS A094766: Iteration n -> n + 2*(n - floor(sqrt(n))^2) and eternal quadratic trajectories"* ([OEIS A094766](https://oeis.org/A094766)) — Documents R. Israel's eternal quadratic trajectories for n -> n + 2d, formalized in `twiceStep_eternal_orbit` and `twiceStep_eternal_never_square` as contrast to Theorem 4.
+- **Steven H. Weintraub**, *"An Interesting Recursion"*, *The American Mathematical Monthly* 111 (2004), no. 6, 528–530 ([doi:10.1080/00029890.2004.11920110](https://doi.org/10.1080/00029890.2004.11920110); zbMATH review and archived 2003 preprint read; printed pages 528–530 paywalled and unread) — Studies the family n -> n + r*d for fixed r >= 2.
+- **Benoit Cloitre**, *"OEIS A156344: Number of steps to reach a square starting from n under x -> x*ceiling(sqrt(x))/floor(sqrt(x))"* ([OEIS A156344](https://oeis.org/A156344)) and **OEIS A159016** ([OEIS A159016](https://oeis.org/A159016)) — Related square-hitting integer iterations for different maps.
+- **Jean-Paul Allouche, Manon Stipulanti, Jia-Yan Yao**, *"Doubling modulo odd integers, generalizations, and unexpected occurrences"* ([arXiv:2504.17564](https://arxiv.org/abs/2504.17564); abstract and metadata read) — Fixed odd-modulus doubling contrast; Proposition 1(3) raises its odd modulus by 2 at each wrap.
+- **Jeffrey C. Lagarias**, *"The 3x+1 problem: An annotated bibliography"* ([arXiv:math/0309224](https://arxiv.org/abs/math/0309224), [arXiv:math/0608208](https://arxiv.org/abs/math/0608208)) — Annotated bibliographies searched during prior-work verification.
+
+## Provenance and Review Status
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted.
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.

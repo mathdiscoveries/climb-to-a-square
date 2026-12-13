@@ -2,11 +2,11 @@
   "creators": [
     {
       "name": "Hughes, Tyler B.",
-      "orcid": "https://orcid.org/0000-0001-6221-9014"
+      "orcid": "0000-0001-6221-9014"
     }
   ],
   "title": "The Climb to a Square: Structural Dynamics, No Periodic Branch Patterns, and Verification Below 100,001^2 (Lean 4 Formalization)",
-  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5/5 proved main results (100%) and all 5/5 proved abstract claims (100%) for T(n) = n + d + 1 = 2n + 1 - floor(sqrt(n))^2 (98 compared theorems in Challenge.lean / Solution.lean; 155/155 audited declarations in the companion verification archive, zero sorry, zero native_decide, standard axioms only). Extended external compute-scale censuses below 100,001^2 are separated in the companion paper; Conjecture 6 (universal landing on squares) remains open. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4.35 + Mathlib formalization covering all 5 of 5 proved main results of version 3 for T(n) = n + d + 1 = 2n + 1 - floor(sqrt(n))^2 (29 compared headline theorems prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission, which remains pending with no Comparator report pinned; Solution.lean and the 147 public theorems and lemmas explicitly listed in ClimbToSquare/Verify.lean use zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound], whereas Challenge.lean intentionally contains 29 sorry placeholders plus 1 proved helper lemma). Conjecture 6 (universal landing) remains open; Proposition 7 (extended census below 100,001^2) is external. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/climb-to-a-square",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -24,7 +24,12 @@
       "identifier": "https://mathdiscoveries.org/results/climb-to-a-square",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00029890.2004.11920110",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

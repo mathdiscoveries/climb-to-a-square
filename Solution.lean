@@ -5,4 +5,13 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import ClimbToSquare.PaperDraft2
+public import ClimbToSquare
+
+/-!
+# Palomar Solution Surface for `ClimbToSquare`
+
+Direct pure-kernel re-export of `ClimbToSquare`, proving all 29 compared
+headline theorems in `Challenge.lean` (`comparator.json`) unconditionally
+with zero `sorry`, zero `native_decide`, and standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`) only.
+-/
