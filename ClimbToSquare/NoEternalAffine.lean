@@ -12,10 +12,10 @@ public import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic
 
 /-!
-# No Eternal Affine or Eventually Periodic Block-Pattern Family (Section 10, Item 9)
+# No Eventually Periodic Block-Pattern or Periodic Eternal Affine Family
 
-Formalizes and proves unconditionally for **all** pattern lengths `P ≥ 1` the reviewer's
-cycle-rule analogue (`review-XP/review.md`, Section 2; `README.md`, Section 10, Item 9):
+Proves unconditionally for **all** period lengths `P ≥ 1` that no orbit of `step` can follow an
+eventually periodic block-crossing step-count pattern (Theorem 4 of the companion paper):
 
 1. **Multi-block affine composition (`blockCoeff`):** over any `L` consecutive blocks with
    doubling-and-wrap step counts `e(n), ..., e(n + L - 1)` (`e_k ≥ 1`), the clock hand obeys
@@ -31,7 +31,8 @@ cycle-rule analogue (`review-XP/review.md`, Section 2; `README.md`, Section 10, 
 4. **No periodic or eventually periodic block pattern (`no_periodic_clock_pattern`,
    `no_eventually_periodic_block_pattern`, `no_eternal_affine_family`):** no orbit of `step`
    from any starting number `n : ℕ` can ever follow an eventually periodic pattern of block
-   transitions or an eternal affine formula `h = α m + β` along a periodic pattern.
+   transitions or a rational affine formula `h = α m + β` sampled once per period along an
+   eventually periodic block-crossing pattern.
 -/
 
 @[expose] public section
@@ -798,7 +799,7 @@ theorem orbitBlockState_rec (n k : ℕ) :
   push_cast
   ring
 
-/-- **No Eventually Periodic Block Pattern (Section 10, Item 9 — strongest form):**
+/-- **No Eventually Periodic Block Pattern (Theorem 4):**
 for EVERY starting number `n : ℕ`, EVERY start block offset `K : ℕ`, and EVERY period `P ≥ 1`,
 the sequence of block-crossing step counts `orbitBlockExp n k` is NOT `P`-periodic from `K`
 onward. -/
@@ -823,9 +824,9 @@ theorem no_eventually_periodic_block_pattern (n K P : ℕ) (hP : 1 ≤ P) :
     rw [show K + (k + 1) = (K + k) + 1 by omega]
     exact orbitBlockState_rec n (K + k)
 
-/-- **No Eternal Affine Family (Section 10, Item 9):** no orbit of `step` can eventually follow
-any periodic exponent pattern `e` (`e (k + P) = e k`) with the clock hand given by an affine
-formula `h = α m + β` in the clock size `m`. -/
+/-- **No Periodic Eternal Affine Family (corollary of Theorem 4):** no orbit of `step` can
+eventually follow any periodic exponent pattern `e` (`e (k + P) = e k`) with the clock hand given
+by an affine formula `h = α m + β` in the clock size `m` sampled once per period. -/
 theorem no_eternal_affine_family (n K P : ℕ) (hP : 1 ≤ P) (α β : ℚ) (e : ℕ → ℕ)
     (hper : ∀ k, e (k + P) = e k)
     (hmatch : ∀ k, orbitBlockExp n (K + k) = e k)

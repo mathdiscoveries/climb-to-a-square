@@ -16,7 +16,7 @@ import Mathlib.Tactic
 # Core Definitions, Strict Growth, Unique Door, and Clock Form for `ClimbToSquare`
 
 Formalizes the definitions, open conjecture statement, and foundational structural theorems for
-*The climb to a square* (`climb-to-a-square`, XP01):
+*The climb to a square* (`climb-to-a-square`):
 
 1. Faithful definitions: `leftover`, `step` (`T(n) = n + d + 1`), `brocardStep` (`W(n) = n + d`),
    `plusTwoStep` (`n + d + 2`), `twiceStep` (`n + 2d`), `IsSquare`, and the open conjecture
@@ -66,7 +66,7 @@ def twiceStep (n : ℕ) : ℕ :=
 def IsSquare (n : ℕ) : Prop :=
   ∃ r : ℕ, r * r = n
 
-/-- **Open Conjecture (`climb-to-a-square`, XP01):** from every natural number `n`, repeating
+/-- **Open Conjecture (`climb-to-a-square`):** from every natural number `n`, repeating
 `step` eventually reaches a perfect square. Stated faithfully; NOT claimed proved. -/
 def ClimbToSquareConjecture : Prop :=
   ∀ n : ℕ, ∃ t : ℕ, IsSquare (step^[t] n)

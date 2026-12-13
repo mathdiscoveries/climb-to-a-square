@@ -12,18 +12,19 @@ import Mathlib.Tactic
 /-!
 # Exact Infinite Families, One-Block Law, and Block-Jump Propagation for `ClimbToSquare`
 
-Formalizes Items 6–8 of Section 10 of the `climb-to-a-square` dossier, plus the block-entry
-convergence propagation lemma used for the pure-kernel small-start census:
+Formalizes the one-block landing criterion and explicit infinite families (Proposition 3 of the
+companion paper), plus the block-entry convergence propagation lemma used for the pure-kernel
+small-start census:
 
 1. **Inside-block doubling and block-wrap formulas:** exact `step^[j]` and `step^[j + 1]` formulas
    for any clock hand `1 ≤ h ≤ 2s + 1` in block `s`, together with `exists_unique_block_wrap`
    (every hand has a unique wrap exponent `j` with `s + 1 ≤ h * 2^j ≤ 2s + 1`).
-2. **The One-Block Law (Item 7):** `s² + d` lands on `(s + 1)²` iff `(d + 1) * 2^j = s + 1` for
+2. **The One-Block Law:** `s² + d` lands on `(s + 1)²` iff `(d + 1) * 2^j = s + 1` for
    some `j ≥ 0`. In particular, a square start `t²` lands on `(t + 1)²` iff `t + 1 = 2^j`, and
    every Mersenne start `(2^k - 1)²` (`k ≥ 1`) lands on `(2^k)²` in exactly `k + 1` steps.
    Every block `s` has a unique even-leftover entry (`2k + 1 = oddPart (s + 1)`) that lands on
    `(s + 1)²`.
-3. **Two infinite power-of-2 families (Item 8, falsifier):**
+3. **Two infinite power-of-2 families:**
    - For all `k ≥ 2`, `(2^k - 2)²` first lands on `(2^k + 1)²` in exactly `2k + 2` steps.
    - For all `k ≥ 2`, the source `(2^k - k)² - 1` first lands on `(2^k - 1)²` in exactly `k` steps.
 4. **Block-entry landing propagation:** if all `S + 1` even-leftover states in block `S` reach a
@@ -112,7 +113,7 @@ theorem exists_unique_block_wrap (s h : ℕ) (hh : 1 ≤ h) (hle : h ≤ 2 * s +
     have hpow2 : 2 ^ (j + 1) = 2 * 2 ^ j := by ring
     nlinarith
 
-/-! ## Section 2: The One-Block Law (Section 10, Item 7) -/
+/-! ## Section 2: The One-Block Law -/
 
 /-- **The One-Block Law:** `s² + d` (`d ≤ 2s`) lands on the very next square `(s + 1)²` if and
 only if `(d + 1) * 2^j = s + 1` for some `j : ℕ`. -/
@@ -222,7 +223,7 @@ theorem exists_unique_even_entry_landing_in_block (s : ℕ) :
     Nat.eq_of_mul_eq_mul_right (Nat.two_pow_pos j) heq
   omega
 
-/-! ## Section 3: Two Infinite Power-of-2 Families (Section 10, Item 8) -/
+/-! ## Section 3: Two Infinite Power-of-2 Families -/
 
 /-- **Power-of-2 Family I (`N(2^k - 2) = 2^k + 1`):** for every `k ≥ 2`, the climb from
 `(2^k - 2)²` first lands on `(2^k + 1)²` after exactly `2k + 2` steps. -/

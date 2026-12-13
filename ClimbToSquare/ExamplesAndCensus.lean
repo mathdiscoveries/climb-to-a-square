@@ -12,23 +12,25 @@ import Mathlib.Tactic
 /-!
 # Worked Examples, Brocard Contrast, Slow Start `2602`, and Pure-Kernel Convergence Census
 
-Pure-kernel (`0 native_decide`, `0 sorry`, `0 set_option`) formal verification of every worked
-example and finite verification in the `climb-to-a-square` post and `README.md`:
+Pure-kernel (`0 native_decide`, `0 sorry`, `0 set_option`) formal verification of the worked
+examples, named slow starts, and exhaustive small-start convergence census (`n < 10,000`) for
+`ClimbToSquare`. Extended censuses below `100,001²` and empirical survival-tail statistics
+discussed in the companion paper are external computations outside Lean:
 
 1. **Reflected block-jump engine (`doubleJumpAux`, `stepJump`, `runBlocksPow2`):** verified
    sound against `step^[t]` with exact first-landing tracking (`ValidJumpState`) and strict
    eager evaluation of `steps` so thunk depth remains `O(1)` across tens of thousands of blocks.
-2. **All hand-checked climbs (`examples.out`):** `2 → 4`, `3 → 6 → 9`, `5 → … → 25`,
+2. **Worked climbs:** `2 → 4`, `3 → 6 → 9`, `5 → … → 25`,
    `7 → 11 → 14 → 20 → 25` (plus exact clock trace `(4,5) → (3,7) → (6,7) → (5,9) → (1,11)`),
    `15 → … → 361 = 19²` (exact 27 steps), doors `s = 1..7`, and the chain from `0` through
    `70²`.
-3. **Brocard contrast from `7` (Figure 2 / Figure 5):** exact first 20 steps of `brocardStep`
+3. **Brocard contrast from `7`:** exact first 20 steps of `brocardStep`
    from `7` (`7, 10, 11, 13, 17, 18, 20, 24, 32, …`), together with the unconditional proof
    `∀ t, ¬ IsSquare (brocardStep^[t] 7)`.
 4. **Slow starts and records:** `18² → 1362²` in exact `2,660` steps, and `2602 = 51² + 1 →
    39252² = 1,540,719,504` in exact `78,220` steps (`51²` in `78,221` steps).
-5. **Exhaustive pure-kernel small-start convergence census:** every `n < 10000` (covering the
-   captain's entire `1..3000` range more than 3× over) reaches a perfect square in `≥ 1` step.
+5. **Exhaustive pure-kernel small-start convergence census:** every `n < 10,000`
+   reaches a perfect square in `≥ 1` step (with `all_le_3000_land` as an explicit corollary).
 -/
 
 @[expose] public section
@@ -366,7 +368,7 @@ theorem example_doors_1_to_7 :
   have h7 : step 56 = 64 := step_door 7
   simp [h1, h2, h3, h4, h5, h6, h7]
 
-/-- From 15 (Figures 2–4): exact 27-step landing on `361 = 19²` (with no earlier square). -/
+/-- From 15: exact 27-step landing on `361 = 19²` (with no earlier square). -/
 theorem example_climb_15 :
     step 15 = 22 ∧ step 22 = 29 ∧ step^[26] 15 = 342 ∧ step^[27] 15 = 19 * 19 ∧
       ∀ i, i < 27 → ¬ IsSquare (step^[i] 15) := by
@@ -391,7 +393,7 @@ theorem example_climb_15 :
   · exact not_isSquare_val (s := 3) (d := 6) rfl (by omega) (by omega)
   · exact hnsq i hpos hi
 
-/-- Brocard's `+0` walk from 7 (Figure 2 / Figure 5 / `examples.out`): exact first 20 steps. -/
+/-- Brocard's `+0` walk from 7: exact first 20 steps. -/
 theorem example_brocard_from_7_orbit_20 :
     (List.range 21).map (fun t => brocardStep^[t] 7) =
       [7, 10, 11, 13, 17, 18, 20, 24, 32, 39, 42, 48, 60, 71, 78, 92, 103, 106, 112, 124, 127] := by
@@ -426,7 +428,7 @@ theorem example_brocard_from_7_never_square (t : ℕ) :
     ¬ IsSquare (brocardStep^[t] 7) :=
   not_isSquare_brocardStep_iterate (not_isSquare_val (s := 2) (d := 3) rfl (by omega) (by omega)) t
 
-/-- First record in the Section 8 table: `18² = 324` lands on `1362²` after exactly `2,660` steps. -/
+/-- Slow-start witness from `18² = 324`: lands on `1362²` after exactly `2,660` steps. -/
 theorem example_record_sq_18 :
     step^[2660] (18 * 18) = 1362 * 1362 ∧
       ∀ i, 1 ≤ i → i < 2660 → ¬ IsSquare (step^[i] (18 * 18)) := by
@@ -440,7 +442,7 @@ theorem example_record_sq_18 :
   rw [h18] at hland hnsq
   exact ⟨hland, hnsq⟩
 
-/-- Chain from `0`: successive squares `0² → 1² → 2² → 5² → 20² → 24² → 70²` (`examples.out`). -/
+/-- Chain from `0`: successive squares `0² → 1² → 2² → 5² → 20² → 24² → 70²`. -/
 theorem example_chain_from_zero_squares :
     step^[1] (0 * 0) = 1 * 1 ∧
       step^[2] (1 * 1) = 2 * 2 ∧
@@ -542,7 +544,7 @@ theorem slow_start_2602 :
           rw [hsplit, Function.iterate_add_apply, h97]
           exact hnsq_tail (i - 97) (by omega) (by omega)
 
-/-- **Record from `51²` (`examples.out` / Section 8):** `51² = 2601` first lands on `39252²`
+/-- **Slow start from `51²`:** `51² = 2601` first lands on `39252²`
 after **exact** `78,221` steps. -/
 theorem slow_start_sq_51 :
     step^[78221] (51 * 51) = 39252 * 39252 ∧
@@ -610,7 +612,7 @@ theorem all_lt_10000_land (n : ℕ) (hn : n < 10000) :
                       exact ⟨78123, by omega, ⟨39252, block_99_hand_187_lands.1.symm⟩⟩
                     · exact checkEvenBlockSlice_sound 99 12 94 6 (by omega) slice_99_94_6 k (by omega) (by omega)
 
-/-- **Captain's Check (`0 ≤ n ≤ 3000`):** every start `n ≤ 3000` reaches a perfect square. -/
+/-- **Small-Range Corollary (`0 ≤ n ≤ 3000`):** every start `n ≤ 3000` reaches a perfect square. -/
 theorem all_le_3000_land (n : ℕ) (hn : n ≤ 3000) :
     ∃ t : ℕ, IsSquare (step^[t] n) := by
   rcases all_lt_10000_land n (by omega) with ⟨t, _, hsq⟩

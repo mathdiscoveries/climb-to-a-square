@@ -14,7 +14,7 @@ import Mathlib.Tactic
 /-!
 # Injectivity, Chain Census, Brocard Contrast, and Shift Conjugacy for `ClimbToSquare`
 
-Formalizes the structural theorems from Sections 7, 8, and 10 of the `climb-to-a-square` dossier:
+Formalizes the structural theorems of Propositions 1(4) and 2 of the companion paper:
 
 1. **Injectivity and exact range (Mathieu 1905 / Mathar 2009 / Wenders 2012):**
    explicit left-inverse `prev?`, `step_injective : Function.Injective step`, and exact
@@ -350,7 +350,7 @@ theorem same_chain_iff (a b : ℕ) :
     · exact (chainSource_step_iterate a t).symm
     · exact chainSource_step_iterate b t
 
-/-- **Section 10, Item 5:** `ClimbToSquareConjecture` holds if and only if every chain (starting at
+/-- `ClimbToSquareConjecture` holds if and only if every chain (starting at
 every source `r² - 1`, `r ≥ 1`) passes through infinitely many squares. -/
 theorem conjecture_iff_every_chain_infinitely_many_squares :
     ClimbToSquareConjecture ↔
@@ -569,7 +569,7 @@ theorem block_exit_conservation (s : ℕ) :
     omega
 
 /-- **Injectivity of the square-to-next-square landing map `N`:** no square receives arrows from
-two distinct starting squares (used in companion claim XP03 and Section 10). -/
+two distinct starting squares. -/
 theorem landing_sq_injective {t₁ t₂ k₁ k₂ r : ℕ}
     (hk₁ : 1 ≤ k₁) (hk₂ : 1 ≤ k₂)
     (h1 : step^[k₁] (t₁ * t₁) = r * r)

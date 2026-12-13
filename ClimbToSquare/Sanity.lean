@@ -9,14 +9,14 @@ public import ClimbToSquare
 import Mathlib.Tactic
 
 /-!
-# Definition Calibration, Non-Vacuity Witnesses, and Sanity Suite for `ClimbToSquare`
+# Definition Calibration, Hypothesis-Satisfiability Witnesses, and Sanity Suite for `ClimbToSquare`
 
 Pure-kernel affirmative and negative calibration tests for every definition
 exposed in `Challenge.lean` (`leftover`, `step`, `brocardStep`, `plusTwoStep`,
 `twiceStep`, `IsSquare`, `ClimbToSquareConjecture`, `toClock`, `clockStep`,
 `blockFinset`, `sourceFinset`, `blockWrapExp`, `blockJumpState`,
 `orbitBlockState`, `orbitBlockExp`), plus a negative mutant rejecting a
-perturbed door rule, and exact kernel-bound non-vacuity witnesses for all 24
+perturbed door rule, and exact kernel-bound hypothesis-satisfiability witnesses for all 24
 binder-bearing theorems in `Challenge.lean` (the remaining 6 theorems are
 binder-free at top level).
 -/
@@ -174,7 +174,7 @@ theorem door_mutant_rejected :
   rw [hstep] at h1
   exact isSquare_neg h1
 
--- Kernel-bound non-vacuity witnesses for all 24 binder-bearing theorems in Challenge.lean
+-- Kernel-bound hypothesis-satisfiability witnesses for all 24 binder-bearing theorems in Challenge.lean
 
 theorem blockWrapExp_exists_nonvacuous : ∃ (_s _h : ℕ), True :=
   ⟨0, 0, trivial⟩
