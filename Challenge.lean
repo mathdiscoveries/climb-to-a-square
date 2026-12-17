@@ -122,7 +122,7 @@ theorem twiceStep_eternal_orbit (k : ℕ) (hk : 1 ≤ k) (t : ℕ) :
 theorem twiceStep_eternal_never_square (k : ℕ) (hk : 1 ≤ k) (t : ℕ) :
     ¬ IsSquare (twiceStep^[t] (k * k + k + 1)) := by sorry
 
--- Proposition 2 (Injectivity, chain decomposition, block census, induced square map)
+-- Proposition 2 (Injectivity, chain decomposition, induced square map)
 theorem step_injective : Function.Injective step := by sorry
 theorem not_mem_range_step_iff (y : ℕ) :
     (∀ n : ℕ, step n ≠ y) ↔ ∃ r : ℕ, 1 ≤ r ∧ y = r * r - 1 := by sorry
