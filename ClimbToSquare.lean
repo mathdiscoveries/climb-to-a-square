@@ -10,3 +10,4 @@ public import ClimbToSquare.InjectivityAndChains
 public import ClimbToSquare.ExactFamilies
 public import ClimbToSquare.NoEternalAffine
 public import ClimbToSquare.ExamplesAndCensus
+public import ClimbToSquare.PaperDraft2

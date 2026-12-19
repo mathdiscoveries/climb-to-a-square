@@ -6,7 +6,8 @@ Authors: Tyler B. Hughes
 module
 
 public import ClimbToSquare
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Definition Calibration, Hypothesis-Satisfiability Witnesses, and Sanity Suite for `ClimbToSquare`
@@ -163,6 +164,21 @@ theorem orbitBlockExp_affirm : orbitBlockExp 7 0 = 1 := by
 theorem orbitBlockExp_neg : orbitBlockExp 7 0 ≠ 2 := by
   rw [orbitBlockExp_affirm]
   decide
+
+-- 16. fromClock
+theorem fromClock_affirm : fromClock (4, 5) = 7 := by decide
+theorem fromClock_neg : fromClock (4, 5) ≠ 8 := by decide
+
+-- 17. IsSource
+theorem isSource_affirm : IsSource 8 := ⟨3, by omega, rfl⟩
+theorem isSource_neg : ¬ IsSource 7 := by
+  rintro ⟨r, hr, h⟩
+  rcases r with _ | _ | _ | r
+  · omega
+  · omega
+  · omega
+  · have h9 : 9 ≤ (r + 1 + 1 + 1) * (r + 1 + 1 + 1) := by nlinarith
+    omega
 
 -- Negative mutant test: off-by-one door hypothesis (d = s - 1) fails
 theorem door_mutant_rejected :

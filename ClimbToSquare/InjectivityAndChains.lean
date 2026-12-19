@@ -9,7 +9,8 @@ public import ClimbToSquare.Defs
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.Interval.Finset.Nat
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Injectivity, Chain Census, Brocard Contrast, and Shift Conjugacy for `ClimbToSquare`

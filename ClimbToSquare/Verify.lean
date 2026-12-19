@@ -6,16 +6,16 @@ Authors: Tyler B. Hughes
 module
 
 public import ClimbToSquare
+public import ClimbToSquare.PaperDraft2
 
 /-!
 # Complete Pure-Kernel Axiom Verification Audit for `ClimbToSquare`
 
-Prints the Lean 4 kernel axioms used by all 147 public theorems across the
+Prints the Lean 4 kernel axioms used by all 155 public theorems across the
 `ClimbToSquare` library (`Defs`, `InjectivityAndChains`, `ExactFamilies`,
-`NoEternalAffine`, and `ExamplesAndCensus`). Excludes `ClimbToSquare/Sanity.lean`
-and the legacy `ClimbToSquare/PaperDraft2.lean` wrapper (audited separately in
-`VerifyDraft2.lean`). A clean pure-kernel audit must show only Lean's standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`NoEternalAffine`, `ExamplesAndCensus`, and `PaperDraft2`). Excludes
+`ClimbToSquare/Sanity.lean`. A clean pure-kernel audit must show only Lean's
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 -/
 
 -- Defs.lean (45 public theorems)
@@ -174,3 +174,13 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 #print axioms ClimbToSquare.slow_start_sq_51
 #print axioms ClimbToSquare.all_lt_10000_land
 #print axioms ClimbToSquare.all_le_3000_land
+
+-- PaperDraft2.lean (8 public headline-alignment theorems)
+#print axioms ClimbToSquare.toClock_door
+#print axioms ClimbToSquare.conjecture_iff_brocard_hits_sq_add_one_pos
+#print axioms ClimbToSquare.one_block_law_sq_pos
+#print axioms ClimbToSquare.paper_prop1_structure
+#print axioms ClimbToSquare.paper_prop2_chains_blocks
+#print axioms ClimbToSquare.paper_prop3_exact_families
+#print axioms ClimbToSquare.paper_thm4_no_periodic_branch_pattern
+#print axioms ClimbToSquare.paper_prop5_kernel_verification

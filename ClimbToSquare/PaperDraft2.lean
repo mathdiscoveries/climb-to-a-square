@@ -5,9 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import ClimbToSquare
-
-import Mathlib.Tactic
+public import ClimbToSquare.ExamplesAndCensus
 
 /-!
 # Draft 2 Headline Proposition Bundles for `ClimbToSquare`

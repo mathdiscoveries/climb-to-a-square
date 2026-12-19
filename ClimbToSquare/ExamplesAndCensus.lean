@@ -7,7 +7,8 @@ module
 
 public import ClimbToSquare.NoEternalAffine
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Worked Examples, Brocard Contrast, Slow Start `2602`, and Pure-Kernel Convergence Census

@@ -30,7 +30,12 @@
     "ClimbToSquare.all_lt_10000_land",
     "ClimbToSquare.slow_start_2602",
     "ClimbToSquare.slow_start_sq_51",
-    "ClimbToSquare.example_record_sq_18"
+    "ClimbToSquare.example_record_sq_18",
+    "ClimbToSquare.paper_prop1_structure",
+    "ClimbToSquare.paper_prop2_chains_blocks",
+    "ClimbToSquare.paper_prop3_exact_families",
+    "ClimbToSquare.paper_thm4_no_periodic_branch_pattern",
+    "ClimbToSquare.paper_prop5_kernel_verification"
   ],
   "definition_names": [],
   "permitted_axioms": [

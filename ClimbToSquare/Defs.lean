@@ -10,7 +10,8 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Algebra.Ring.Parity
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Core Definitions, Strict Growth, Unique Door, and Clock Form for `ClimbToSquare`

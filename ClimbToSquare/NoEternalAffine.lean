@@ -9,7 +9,14 @@ public import ClimbToSquare.ExactFamilies
 public import Mathlib.Data.Rat.Defs
 public import Mathlib.Data.Rat.Floor
 
-import Mathlib.Tactic
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Zify
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # No Eventually Periodic Block-Pattern or Periodic Eternal Affine Family
@@ -507,8 +514,17 @@ theorem affine_solution_forces_all_ones {e : ℕ → ℕ} {P : ℕ}
       omega
     have hcop2 : Nat.Coprime 2 q := by
       rcases hq_odd with ⟨t, ht⟩
-      rw [Nat.coprime_two_left]
-      exact ⟨t, ht⟩
+      rw [Nat.coprime_iff_gcd_eq_one]
+      have h1 : Nat.gcd 2 q ∣ 2 := Nat.gcd_dvd_left 2 q
+      have h2 : Nat.gcd 2 q ∣ q := Nat.gcd_dvd_right 2 q
+      have hle : Nat.gcd 2 q ≤ 2 := Nat.le_of_dvd (by omega) h1
+      rcases h1 with ⟨a, ha⟩
+      rcases h2 with ⟨b, hb⟩
+      match hg : Nat.gcd 2 q with
+      | 0 => rw [hg] at ha; omega
+      | 1 => rfl
+      | 2 => rw [hg] at hb; omega
+      | _ + 3 => omega
     -- Every α(n) has the exact same reduced denominator q with numerator c_n ∈ [1, q - 1]
     have hnum_seq : ∀ n : ℕ, ∃ c : ℕ, 1 ≤ c ∧ c < q ∧ Nat.Coprime c q ∧
         affineSlope e P n = (c : ℚ) / (q : ℚ) := by

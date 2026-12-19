@@ -8,6 +8,12 @@
     },
     {
       "kind": "def",
+      "name": "ClimbToSquare.IsSource",
+      "type": "ℕ → Prop",
+      "value": "fun (y : ℕ) => ∃ (r : ℕ), 1 ≤ r ∧ y = r * r - 1"
+    },
+    {
+      "kind": "def",
       "name": "ClimbToSquare.IsSquare",
       "type": "ℕ → Prop",
       "value": "fun (n : ℕ) => ∃ (r : ℕ), r * r = n"
@@ -53,6 +59,12 @@
       "name": "ClimbToSquare.decidableIsSquare",
       "type": "DecidablePred ClimbToSquare.IsSquare",
       "value": "fun (n : ℕ) => decidable_of_iff (n.sqrt * n.sqrt = n) ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ClimbToSquare.fromClock",
+      "type": "ℕ × ℕ → ℕ",
+      "value": "fun (p : ℕ × ℕ) =>\n  have s := (p.2 - 1) / 2;\n  s * s + (p.1 - 1)"
     },
     {
       "kind": "def",
@@ -104,6 +116,13 @@
     }
   ],
   "footguns": [
+    {
+      "declaration": "ClimbToSquare.IsSource",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
     {
       "declaration": "ClimbToSquare.IsSquare",
       "details": [
@@ -189,6 +208,21 @@
       "kind": "nat_truncating_sub"
     },
     {
+      "declaration": "ClimbToSquare.fromClock",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ClimbToSquare.fromClock",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
       "declaration": "ClimbToSquare.leftover",
       "details": [
         "Nat.sqrt"
@@ -215,6 +249,34 @@
         "Nat.sqrt"
       ],
       "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClimbToSquare.paper_prop1_structure",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ClimbToSquare.paper_prop3_exact_families",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
     },
     {
       "declaration": "ClimbToSquare.plusTwoStep",
@@ -395,6 +457,35 @@
       "statement": "∀ (n k : ℕ), ↑(ClimbToSquare.orbitBlockState n (k + 1)).2 = 2 ^ ClimbToSquare.orbitBlockExp n k * ↑(ClimbToSquare.orbitBlockState n k).2 - ↑(2 * (ClimbToSquare.orbitBlockState n k).1 + 1)",
       "statement_sha256": "673a492ca6975f4404f023e11a16535a0fd23a01633d87379d6a0530ddeba89c",
       "statement_typed": "∀ (n k : ℕ), (↑(ClimbToSquare.orbitBlockState n (k + 1)).2 : ℚ) = 2 ^ ClimbToSquare.orbitBlockExp n k * (↑(ClimbToSquare.orbitBlockState n k).2 : ℚ) - (↑(2 * (ClimbToSquare.orbitBlockState n k).1 + 1) : ℚ)"
+    },
+    {
+      "name": "ClimbToSquare.paper_prop1_structure",
+      "statement": "(∀ (n : ℕ), n < ClimbToSquare.step n) ∧ (∀ (n t : ℕ), 0 < t → ClimbToSquare.step^[t] n ≠ n) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step n) ↔ ClimbToSquare.leftover n = n.sqrt) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step n) ↔ ∃ (s : ℕ), n = s * s + s) ∧ (∀ (s : ℕ), ClimbToSquare.step (s * s + s) = (s + 1) * (s + 1)) ∧ (∀ (n : ℕ), ClimbToSquare.step n ≠ 0) ∧ (∀ (n : ℕ), 1 ≤ (ClimbToSquare.toClock n).1 ∧ (ClimbToSquare.toClock n).1 ≤ (ClimbToSquare.toClock n).2 ∧ Odd (ClimbToSquare.toClock n).2) ∧ (∀ (n : ℕ), ClimbToSquare.fromClock (ClimbToSquare.toClock n) = n) ∧ (∀ (h m : ℕ), 1 ≤ h → h ≤ m → Odd m → ClimbToSquare.toClock (ClimbToSquare.fromClock (h, m)) = (h, m)) ∧ (∀ (n : ℕ), ClimbToSquare.toClock (ClimbToSquare.step n) = ClimbToSquare.clockStep (ClimbToSquare.toClock n)) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare n ↔ (ClimbToSquare.toClock n).1 = 1) ∧ (∀ (s : ℕ), ClimbToSquare.toClock (s * s + s) = (s + 1, 2 * s + 1)) ∧ (∀ (x : ℕ), ¬ClimbToSquare.IsSquare (x + 1) → ClimbToSquare.step x + 1 = ClimbToSquare.brocardStep (x + 1)) ∧ (∀ (n : ℕ), ¬ClimbToSquare.IsSquare n → ∀ (t : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.brocardStep^[t] n)) ∧ (∀ (n : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.plusTwoStep n)) ∧ (∀ (x : ℕ), ¬ClimbToSquare.IsSquare (x + 1) → ∀ (t : ℕ), ClimbToSquare.brocardStep^[t] (x + 1) = ClimbToSquare.step^[t] x + 1) ∧ (ClimbToSquare.ClimbToSquareConjecture ↔ ∀ (m : ℕ), 2 ≤ m → ¬ClimbToSquare.IsSquare m → ∃ (t : ℕ) (k : ℕ), 1 ≤ k ∧ ClimbToSquare.brocardStep^[t] m = k * k + 1) ∧ ∀ (k : ℕ), 1 ≤ k → ∀ (t : ℕ), ClimbToSquare.twiceStep^[t] (k * k + k + 1) = (k + t) * (k + t) + (k + t + 1) ∧ ¬ClimbToSquare.IsSquare (ClimbToSquare.twiceStep^[t] (k * k + k + 1))",
+      "statement_sha256": "5120ec2b95c23979ab38c58524e39d896c474f0d94a0933bcf6aa6f40111c5bb"
+    },
+    {
+      "name": "ClimbToSquare.paper_prop2_chains_blocks",
+      "statement": "Function.Injective ClimbToSquare.step ∧ (∀ (y : ℕ), (∀ (n : ℕ), ClimbToSquare.step n ≠ y) ↔ ∃ (r : ℕ), 1 ≤ r ∧ y = r * r - 1) ∧ (∀ (n : ℕ), ∃! p : ℕ × ℕ, ClimbToSquare.IsSource p.1 ∧ ClimbToSquare.step^[p.2] p.1 = n) ∧ (∀ (s c : ℕ), (ClimbToSquare.IsSource c ∧ ∃ n ∈ ClimbToSquare.blockFinset s, ∃ (t : ℕ), ClimbToSquare.step^[t] c = n) ↔ c ∈ ClimbToSquare.sourceFinset s) ∧ (∀ (s : ℕ), (ClimbToSquare.sourceFinset s).card = s + 1) ∧ (∀ (s c : ℕ), c ∈ ClimbToSquare.sourceFinset s → ∃! k : ℕ, k ≤ s ∧ ∃ (t : ℕ), ClimbToSquare.step^[t] c = s * s + 2 * k) ∧ (∀ (s d : ℕ), d ≤ 2 * s → ∃ k ≤ s, ∃ (i : ℕ), ClimbToSquare.step^[i] (s * s + 2 * k) = s * s + d) ∧ (∀ (s k₁ k₂ : ℕ), k₁ ≤ s → k₂ ≤ s → ∀ (c : ℕ), ClimbToSquare.IsSource c → (∃ (t₁ : ℕ), ClimbToSquare.step^[t₁] c = s * s + 2 * k₁) → (∃ (t₂ : ℕ), ClimbToSquare.step^[t₂] c = s * s + 2 * k₂) → k₁ = k₂) ∧ (∀ (n : ℕ), (ClimbToSquare.step n).sqrt = n.sqrt ∨ (ClimbToSquare.step n).sqrt = n.sqrt + 1) ∧ (∀ (s : ℕ), Finset.image ClimbToSquare.step ({n ∈ ClimbToSquare.blockFinset s | (ClimbToSquare.step n).sqrt = s + 1}) = Finset.image (fun (k : ℕ) => (s + 1) * (s + 1) + 2 * k) (Finset.range (s + 1))) ∧ (∀ (s : ℕ), {n ∈ ClimbToSquare.blockFinset s | ClimbToSquare.IsSquare (ClimbToSquare.step n)} = {s * s + s}) ∧ (∀ (s : ℕ), ∃! k : ℕ, k ≤ s ∧ ∃ (j : ℕ), (2 * k + 1) * 2 ^ j = s + 1) ∧ (ClimbToSquare.ClimbToSquareConjecture ↔ ∀ (r : ℕ), 1 ≤ r → ∀ (M : ℕ), ∃ t ≥ M, ClimbToSquare.IsSquare (ClimbToSquare.step^[t] (r * r - 1))) ∧ ∀ (t₁ t₂ k₁ k₂ r : ℕ), 1 ≤ k₁ → 1 ≤ k₂ → ClimbToSquare.step^[k₁] (t₁ * t₁) = r * r → ClimbToSquare.step^[k₂] (t₂ * t₂) = r * r → (∀ (i : ℕ), 1 ≤ i → i < k₁ → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (t₁ * t₁))) → (∀ (i : ℕ), 1 ≤ i → i < k₂ → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (t₂ * t₂))) → t₁ = t₂ ∧ k₁ = k₂",
+      "statement_sha256": "c8545ea37c883c92046b10756d3c52b1d5b91506ddfb2fdb56ebfaf42fb98a81"
+    },
+    {
+      "name": "ClimbToSquare.paper_prop3_exact_families",
+      "statement": "(∀ (s d : ℕ), d ≤ 2 * s → ((∃ (t : ℕ), 1 ≤ t ∧ ClimbToSquare.step^[t] (s * s + d) = (s + 1) * (s + 1)) ↔ ∃ (j : ℕ), (d + 1) * 2 ^ j = s + 1)) ∧ (∀ (t : ℕ), 1 ≤ t → ((∃ (k : ℕ), 1 ≤ k ∧ ClimbToSquare.step^[k] (t * t) = (t + 1) * (t + 1)) ↔ ∃ (j : ℕ), 1 ≤ j ∧ t + 1 = 2 ^ j)) ∧ (∀ (k : ℕ), 1 ≤ k → ClimbToSquare.step^[k + 1] ((2 ^ k - 1) * (2 ^ k - 1)) = 2 ^ k * 2 ^ k ∧ ∀ (i : ℕ), 1 ≤ i → i < k + 1 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - 1) * (2 ^ k - 1)))) ∧ (∀ (k : ℕ), 2 ≤ k → ClimbToSquare.step^[2 * k + 2] ((2 ^ k - 2) * (2 ^ k - 2)) = (2 ^ k + 1) * (2 ^ k + 1) ∧ ∀ (i : ℕ), 1 ≤ i → i < 2 * k + 2 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - 2) * (2 ^ k - 2)))) ∧ ∀ (k : ℕ), 2 ≤ k → ClimbToSquare.step^[k] ((2 ^ k - k) * (2 ^ k - k) - 1) = (2 ^ k - 1) * (2 ^ k - 1) ∧ ∀ i < k, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - k) * (2 ^ k - k) - 1))",
+      "statement_sha256": "0e93bb8a7211724010f03b23775b2ac858cc93943e97fd02a5b5c121d1365a1c"
+    },
+    {
+      "name": "ClimbToSquare.paper_prop5_kernel_verification",
+      "statement": "(∀ n < 10000, ∃ (t : ℕ), 1 ≤ t ∧ ClimbToSquare.IsSquare (ClimbToSquare.step^[t] n)) ∧ (∀ n ≤ 3000, ∃ (t : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step^[t] n)) ∧ (ClimbToSquare.step^[78220] 2602 = 39252 * 39252 ∧ ∀ i < 78220, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] 2602)) ∧ (ClimbToSquare.step^[78221] (51 * 51) = 39252 * 39252 ∧ ∀ (i : ℕ), 1 ≤ i → i < 78221 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (51 * 51))) ∧ (ClimbToSquare.step^[2660] (18 * 18) = 1362 * 1362 ∧ ∀ (i : ℕ), 1 ≤ i → i < 2660 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (18 * 18))) ∧ (ClimbToSquare.step 2 = 4 ∧ ClimbToSquare.step^[1] 2 = 2 * 2) ∧ (ClimbToSquare.step 3 = 6 ∧ ClimbToSquare.step 6 = 9 ∧ ClimbToSquare.step^[2] 3 = 3 * 3) ∧ ([5, ClimbToSquare.step 5, ClimbToSquare.step^[2] 5, ClimbToSquare.step^[3] 5, ClimbToSquare.step^[4] 5, ClimbToSquare.step^[5] 5] = [5, 7, 11, 14, 20, 25] ∧ ClimbToSquare.step^[5] 5 = 5 * 5) ∧ ([7, ClimbToSquare.step 7, ClimbToSquare.step^[2] 7, ClimbToSquare.step^[3] 7, ClimbToSquare.step^[4] 7] = [7, 11, 14, 20, 25] ∧ ClimbToSquare.step^[4] 7 = 5 * 5) ∧ [ClimbToSquare.toClock 7, ClimbToSquare.toClock (ClimbToSquare.step 7), ClimbToSquare.toClock (ClimbToSquare.step^[2] 7), ClimbToSquare.toClock (ClimbToSquare.step^[3] 7), ClimbToSquare.toClock (ClimbToSquare.step^[4] 7)] = [(4, 5), (3, 7), (6, 7), (5, 9), (1, 11)] ∧ List.map ClimbToSquare.step [2, 6, 12, 20, 30, 42, 56] = [4, 9, 16, 25, 36, 49, 64] ∧ (ClimbToSquare.step 15 = 22 ∧ ClimbToSquare.step 22 = 29 ∧ ClimbToSquare.step^[26] 15 = 342 ∧ ClimbToSquare.step^[27] 15 = 19 * 19 ∧ ∀ i < 27, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] 15)) ∧ List.map (fun (t : ℕ) => ClimbToSquare.brocardStep^[t] 7) (List.range 21) = [7, 10, 11, 13, 17, 18, 20, 24, 32, 39, 42, 48, 60, 71, 78, 92, 103, 106, 112, 124, 127] ∧ (∀ (t : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.brocardStep^[t] 7)) ∧ ClimbToSquare.step^[1] (0 * 0) = 1 * 1 ∧ ClimbToSquare.step^[2] (1 * 1) = 2 * 2 ∧ ClimbToSquare.step^[6] (2 * 2) = 5 * 5 ∧ ClimbToSquare.step^[31] (5 * 5) = 20 * 20 ∧ ClimbToSquare.step^[15] (20 * 20) = 24 * 24 ∧ ClimbToSquare.step^[84] (24 * 24) = 70 * 70",
+      "statement_sha256": "98f86f60e634b5e9d83cc8156e34033eaea85b129bd735683b1536f36b690ce9"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ClimbToSquare.paper_thm4_no_periodic_branch_pattern",
+      "statement": "(∀ (n K P : ℕ), 1 ≤ P → ¬∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k + P) = ClimbToSquare.orbitBlockExp n (K + k)) ∧ (∀ (e h m : ℕ → ℕ) (P : ℕ), 1 ≤ P → (∀ (k : ℕ), 1 ≤ e k) → (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), m (k + 1) = m k + 2) → (∀ (k : ℕ), h k ≤ m k) → (∀ (k : ℕ), ↑(h (k + 1)) = 2 ^ e k * ↑(h k) - ↑(m k)) → False) ∧ ∀ (n K P : ℕ), 1 ≤ P → ∀ (α β : ℚ) (e : ℕ → ℕ), (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k) = e k) → (∀ (k : ℕ), ↑(ClimbToSquare.orbitBlockState n (K + k * P)).2 = α * ↑(2 * (ClimbToSquare.orbitBlockState n (K + k * P)).1 + 1) + β) → False",
+      "statement_sha256": "6f57d8acc983d94af0db1f2031bd5c40cb78e505f9aef783ba6cfd1784ccac5f",
+      "statement_typed": "(∀ (n K P : ℕ), 1 ≤ P → ¬∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k + P) = ClimbToSquare.orbitBlockExp n (K + k)) ∧ (∀ (e h m : ℕ → ℕ) (P : ℕ), 1 ≤ P → (∀ (k : ℕ), 1 ≤ e k) → (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), m (k + 1) = m k + 2) → (∀ (k : ℕ), h k ≤ m k) → (∀ (k : ℕ), (↑(h (k + 1)) : ℚ) = 2 ^ e k * (↑(h k) : ℚ) - (↑(m k) : ℚ)) → False) ∧ ∀ (n K P : ℕ), 1 ≤ P → ∀ (α β : ℚ) (e : ℕ → ℕ), (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k) = e k) → (∀ (k : ℕ), (↑(ClimbToSquare.orbitBlockState n (K + k * P)).2 : ℚ) = α * (↑(2 * (ClimbToSquare.orbitBlockState n (K + k * P)).1 + 1) : ℚ) + β) → False"
     },
     {
       "name": "ClimbToSquare.slow_start_2602",

@@ -1,9 +1,23 @@
 {
   "status": "PASS",
   "verify_file": "ClimbToSquare/Verify.lean",
-  "print_axioms_statements": 147,
+  "print_axioms_statements": 155,
   "kernel_bound": true,
   "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 84,
+      "kind": "nat_truncating_sub",
+      "declaration": "ClimbToSquare.IsSource",
+      "snippet": "∃ r : ℕ, 1 ≤ r ∧ y = r * r - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
     {
       "file": "Challenge",
       "line": null,
@@ -19,7 +33,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 95,
+      "line": 106,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.blockJumpState",
       "snippet": "(p.1 + 1, p.2 * 2 ^ (j + 1) - (2 * p.1 + 1))",
@@ -33,7 +47,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 90,
+      "line": 101,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.blockWrapExp",
       "api": "Nat.find",
@@ -48,7 +62,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 131,
+      "line": 142,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.block_exit_conservation",
       "api": "Nat.sqrt",
@@ -63,7 +77,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 41,
+      "line": 43,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.brocardStep",
       "api": "Nat.sqrt",
@@ -78,7 +92,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 42,
+      "line": 44,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.brocardStep",
       "snippet": "n + (n - s * s)",
@@ -92,7 +106,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 73,
+      "line": 80,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.clockStep",
       "snippet": "if 2 * p.1 ≤ p.2 then (2 * p.1, p.2) else (2 * p.1 - p.2, p.2 + 2)",
@@ -106,7 +120,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 137,
+      "line": 148,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.conjecture_iff_every_chain_infinitely_many_squares",
       "snippet": "∀ r : ℕ, 1 ≤ r → ∀ M : ℕ, ∃ t ≥ M, IsSquare (step^[t] (r * r - 1))",
@@ -120,7 +134,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 64,
+      "line": 66,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.decidableIsSquare",
       "api": "Nat.sqrt",
@@ -135,7 +149,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 160,
+      "line": 171,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.family_deficit_source",
       "snippet": "step^[k] ((2 ^ k - k) * (2 ^ k - k) - 1) = (2 ^ k - 1) * (2 ^ k - 1) ∧",
@@ -149,7 +163,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 154,
+      "line": 165,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.family_mersenne",
       "snippet": "step^[k + 1] ((2 ^ k - 1) * (2 ^ k - 1)) = 2 ^ k * 2 ^ k ∧",
@@ -163,7 +177,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 157,
+      "line": 168,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.family_pow2_sub_two",
       "snippet": "step^[2 * k + 2] ((2 ^ k - 2) * (2 ^ k - 2)) = (2 ^ k + 1) * (2 ^ k + 1) ∧",
@@ -177,7 +191,36 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 32,
+      "line": 75,
+      "kind": "division_operator",
+      "declaration": "ClimbToSquare.fromClock",
+      "snippet": "let s := (p.2 - 1) / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 75,
+      "kind": "nat_truncating_sub",
+      "declaration": "ClimbToSquare.fromClock",
+      "snippet": "let s := (p.2 - 1) / 2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 34,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.leftover",
       "api": "Nat.sqrt",
@@ -192,7 +235,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 32,
+      "line": 34,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.leftover",
       "snippet": "n - Nat.sqrt n * Nat.sqrt n",
@@ -206,7 +249,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 128,
+      "line": 139,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.not_mem_range_step_iff",
       "snippet": "(∀ n : ℕ, step n ≠ y) ↔ ∃ r : ℕ, 1 ≤ r ∧ y = r * r - 1",
@@ -220,7 +263,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 99,
+      "line": 110,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.orbitBlockState",
       "api": "Nat.sqrt",
@@ -235,7 +278,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 166,
+      "line": 177,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.orbitBlockState_rec",
       "snippet": "(2 : ℚ) ^ (orbitBlockExp n k) * ((orbitBlockState n k).2 : ℚ) -",
@@ -246,7 +289,76 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 46,
+      "line": 201,
+      "kind": "junk_value_api",
+      "declaration": "ClimbToSquare.paper_prop1_structure",
+      "api": "Nat.sqrt",
+      "snippet": "(∀ n : ℕ, IsSquare (step n) ↔ leftover n = Nat.sqrt n) ∧",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 234,
+      "kind": "junk_value_api",
+      "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+      "api": "Nat.sqrt",
+      "snippet": "(∀ n : ℕ, Nat.sqrt (step n) = Nat.sqrt n ∨ Nat.sqrt (step n) = Nat.sqrt n + 1) ∧",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 223,
+      "kind": "nat_truncating_sub",
+      "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+      "snippet": "(∀ y : ℕ, (∀ n : ℕ, step n ≠ y) ↔ ∃ r : ℕ, 1 ≤ r ∧ y = r * r - 1) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 255,
+      "kind": "nat_truncating_sub",
+      "declaration": "ClimbToSquare.paper_prop3_exact_families",
+      "snippet": "step^[k + 1] ((2 ^ k - 1) * (2 ^ k - 1)) = 2 ^ k * 2 ^ k ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 269,
+      "kind": "nat_truncating_sub",
+      "declaration": "ClimbToSquare.paper_thm4_no_periodic_branch_pattern",
+      "snippet": "(∀ k, (h (k + 1) : ℚ) = (2 : ℚ) ^ (e k) * (h k : ℚ) - (m k : ℚ)) → False) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 48,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.plusTwoStep",
       "api": "Nat.sqrt",
@@ -261,7 +373,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 47,
+      "line": 49,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.plusTwoStep",
       "snippet": "n + (n - s * s) + 2",
@@ -275,7 +387,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 81,
+      "line": 92,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.sourceFinset",
       "snippet": "(Finset.Icc 1 (s + 1)).image (fun r => r * r - 1)",
@@ -289,7 +401,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 36,
+      "line": 38,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.step",
       "api": "Nat.sqrt",
@@ -304,7 +416,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 37,
+      "line": 39,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.step",
       "snippet": "n + (n - s * s) + 1",
@@ -318,7 +430,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 69,
+      "line": 71,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.toClock",
       "api": "Nat.sqrt",
@@ -333,7 +445,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 51,
+      "line": 53,
       "kind": "junk_value_api",
       "declaration": "ClimbToSquare.twiceStep",
       "api": "Nat.sqrt",
@@ -348,7 +460,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 52,
+      "line": 54,
       "kind": "nat_truncating_sub",
       "declaration": "ClimbToSquare.twiceStep",
       "snippet": "n + 2 * (n - s * s)",
@@ -367,11 +479,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 32,
-    "exact_lean_claims": 30,
-    "lean_coverage_pct": 93.8,
+    "total_claims": 37,
+    "exact_lean_claims": 35,
+    "lean_coverage_pct": 94.6,
     "counts_by_fidelity": {
-      "exact": 30,
+      "exact": 35,
       "weaker": 0,
       "different": 0,
       "unformalized": 2
@@ -382,13 +494,13 @@
         "claim_id": "conj_landing",
         "fidelity": "unformalized",
         "outside_lean_class": "registered_open_problem",
-        "outside_lean_barrier": "The landing component is a defined proposition. Its proved equivalences and finite instances supply no general proof. The survival law and omitted-root density also lack theorems."
+        "outside_lean_barrier": "Conjecture 6 is an open problem: no proof is known to this package, so Lean has only its definition (ClimbToSquareConjecture) and two proved equivalences. The 1/x survival tail and the density-1/2 companion are statistical conjectures with no Lean statement."
       },
       {
         "claim_id": "prop_extended_census",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The kernel cutoff is n<10000. The separate census requires covering n<10000200001 and measuring survival over 100000 square starts. The staged theorems certify neither larger calculation."
+        "outside_lean_barrier": "The claim rests on external Python and C runs over every start below 100001^2 = 10000200001, plus an empirical tail measurement. Replaying about 10^10 starts in the Lean kernel without native_decide is out of reach; the kernel-checked range stops at n < 10000. The empirical tail is a measurement, not a theorem."
       }
     ]
   },
@@ -396,42 +508,450 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ClimbToSquare/Sanity.lean",
   "source_files": 10,
-  "sources_sha256": "f8d3bd8625c0aa22e698b543a97335b92c7adb0f2dd1830e7fda6e97e6512541",
+  "sources_sha256": "609dd228116aa9841db8477f438c0899cfd9eaca2f4c25fb28da2c4223135db1",
   "per_file_sha256": {
-    "ClimbToSquare.lean": "aa985516c4d94a0a5731bacb937af1a9dbc1bfcfcfcfd27478785aa2214ab2c6",
-    "ClimbToSquare/Defs.lean": "558e2f531c9b375bcc4c8e3ed6122eab5adcfbdd2681605ad53d5c854d299d18",
-    "ClimbToSquare/ExactFamilies.lean": "fa644a1c14f977850b6c855ed801b90d59020fcc2d02cf7b1e6060b413b0a4c6",
-    "ClimbToSquare/ExamplesAndCensus.lean": "04cb4abbded8639f8e34ce1885986a1499dba298d6f897b4df089de9ed367b21",
-    "ClimbToSquare/InjectivityAndChains.lean": "7b5b12a1a3ffdb39511facfb69b4682ed2783c4d81cc3602f7015ebca7c5c61d",
-    "ClimbToSquare/NoEternalAffine.lean": "147e6738ef1b0db357c4fa0c7fdc2a49879851672294f69dfc122eb15d69bb66",
-    "ClimbToSquare/PaperDraft2.lean": "aee44c8d74ecc33e80ae2272c84ca7e5268687a9c6ace867ae8723f5f4de48e9",
-    "ClimbToSquare/Sanity.lean": "95f4233122c7d0d6d7aa86437c264341b79f09baa708e6bc81e50b51feed3d80",
-    "ClimbToSquare/Verify.lean": "da2485713a28e1397e2a9c53f99de26ca927e0a7a9e85d4d375920cfacc3c214",
+    "ClimbToSquare.lean": "dcd3f8315237fc95cd1148973a9312f05060deb84f0cea52a76fb7835b18adef",
+    "ClimbToSquare/Defs.lean": "23eb1ab4c372bbeb1880082e50e7038ade801aaf4d7232b7c88d7d4cd0a2c7b4",
+    "ClimbToSquare/ExactFamilies.lean": "644be4718331d6b1312295324f802c54bcb7ea3a3db0cd8939c20a0060d6f617",
+    "ClimbToSquare/ExamplesAndCensus.lean": "f8f685ab3cf2a1a30a8b6e30e5544b11f8e2f2038ea1786158b9604de8409c69",
+    "ClimbToSquare/InjectivityAndChains.lean": "0e3875e4d2b69dadcb7f929f245ed741caa5053c0b30b926bcfe73615a02085f",
+    "ClimbToSquare/NoEternalAffine.lean": "0a4825d17195e0fdde9b8acb998dc68d2536208625ba3a4792f4aef7dd18c419",
+    "ClimbToSquare/PaperDraft2.lean": "e3887ad36b2c81bcc2be27e75e45837e311325703d3c8d280430e73bc62361f4",
+    "ClimbToSquare/Sanity.lean": "16dfdbe105d25eae59a344bc43434692955449d2813f2bb7d4f2a6e97be568ad",
+    "ClimbToSquare/Verify.lean": "30c4b73d0cf3f770ca633c18bfa92a478c1122187f907412663586ea38d805be",
     "ClimbToSquare/VerifyDraft2.lean": "fc1b6ea23adc20717f7dcbdcef0411c1837460f1bc76e4ff05e7e7615146eeed"
   },
   "inputs_sha256": {
-    "ClimbToSquare/Verify.lean": "da2485713a28e1397e2a9c53f99de26ca927e0a7a9e85d4d375920cfacc3c214",
-    "ClimbToSquare.lean": "aa985516c4d94a0a5731bacb937af1a9dbc1bfcfcfcfd27478785aa2214ab2c6",
-    "ClimbToSquare/Defs.lean": "558e2f531c9b375bcc4c8e3ed6122eab5adcfbdd2681605ad53d5c854d299d18",
-    "ClimbToSquare/ExactFamilies.lean": "fa644a1c14f977850b6c855ed801b90d59020fcc2d02cf7b1e6060b413b0a4c6",
-    "ClimbToSquare/ExamplesAndCensus.lean": "04cb4abbded8639f8e34ce1885986a1499dba298d6f897b4df089de9ed367b21",
-    "ClimbToSquare/InjectivityAndChains.lean": "7b5b12a1a3ffdb39511facfb69b4682ed2783c4d81cc3602f7015ebca7c5c61d",
-    "ClimbToSquare/NoEternalAffine.lean": "147e6738ef1b0db357c4fa0c7fdc2a49879851672294f69dfc122eb15d69bb66",
+    "ClimbToSquare/Verify.lean": "30c4b73d0cf3f770ca633c18bfa92a478c1122187f907412663586ea38d805be",
+    "ClimbToSquare.lean": "dcd3f8315237fc95cd1148973a9312f05060deb84f0cea52a76fb7835b18adef",
+    "ClimbToSquare/Defs.lean": "23eb1ab4c372bbeb1880082e50e7038ade801aaf4d7232b7c88d7d4cd0a2c7b4",
+    "ClimbToSquare/ExactFamilies.lean": "644be4718331d6b1312295324f802c54bcb7ea3a3db0cd8939c20a0060d6f617",
+    "ClimbToSquare/ExamplesAndCensus.lean": "f8f685ab3cf2a1a30a8b6e30e5544b11f8e2f2038ea1786158b9604de8409c69",
+    "ClimbToSquare/InjectivityAndChains.lean": "0e3875e4d2b69dadcb7f929f245ed741caa5053c0b30b926bcfe73615a02085f",
+    "ClimbToSquare/NoEternalAffine.lean": "0a4825d17195e0fdde9b8acb998dc68d2536208625ba3a4792f4aef7dd18c419",
+    "ClimbToSquare/PaperDraft2.lean": "e3887ad36b2c81bcc2be27e75e45837e311325703d3c8d280430e73bc62361f4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "1df3d3365a18af2698c7adda973b5c4b71f92cd92d10ad414d3ddce5fa5cf219"
   },
   "per_file_code_signatures": {
     "ClimbToSquare.lean": {
-      "code_sha256": "29d3b1f4944a306cdafbfcd60243d209354a6ca9c0f4959607d99c553e2670f6",
-      "code_lines": 6,
+      "code_sha256": "a3e3e7d8d16390ddb6d3f5763f0ddd13605873d86b0015dec25f86ef3dd723cb",
+      "code_lines": 7,
       "doc_slots": [],
       "has_guard_msgs": false,
       "unclosed_comment": false,
       "unclosed_string": false
     },
     "ClimbToSquare/Defs.lean": {
-      "code_sha256": "089dd9821be91e0927ad829c28d5b60c2aaaee8c7dcb43c57a89d7b53a06b5f8",
-      "code_lines": 321,
+      "code_sha256": "a0138dfb455b29c66b1ec889cdae79d5c347d8f5f027750131caf9e3e63ef2d6",
+      "code_lines": 322,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          100,
+          false,
+          "mod_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "mod_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ClimbToSquare/ExactFamilies.lean": {
+      "code_sha256": "089033e7dee1899f4fb0c620a9c88d309294be6a75ab505dc65457ee8a1d964d",
+      "code_lines": 375,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ClimbToSquare/ExamplesAndCensus.lean": {
+      "code_sha256": "1eebe079cef5228b8a60375d0cd76e08fd1e46809fe1b461d6f208ebe6a9dbed",
+      "code_lines": 511,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "mod_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ClimbToSquare/InjectivityAndChains.lean": {
+      "code_sha256": "83c3763268e624cf11e91c8837f2169c2347d02e556e98b953978dfd3ec1beae",
+      "code_lines": 628,
       "doc_slots": [
         [
           6,
@@ -449,569 +969,162 @@
           "decl_doc"
         ],
         [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
           16,
           false,
           "decl_doc"
         ],
         [
-          19,
+          111,
           false,
           "decl_doc"
         ],
         [
-          22,
+          127,
           false,
           "decl_doc"
         ],
         [
-          24,
+          140,
           false,
           "decl_doc"
         ],
         [
-          26,
+          152,
           false,
           "decl_doc"
         ],
         [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
+          162,
           false,
           "mod_doc"
         ],
         [
-          99,
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
           false,
           "mod_doc"
         ],
         [
-          122,
+          294,
           false,
           "decl_doc"
         ],
         [
-          125,
-          false,
-          "mod_doc"
-        ],
-        [
-          125,
+          296,
           false,
           "decl_doc"
         ],
         [
-          141,
+          298,
           false,
           "decl_doc"
         ],
         [
-          154,
+          332,
           false,
           "decl_doc"
         ],
         [
-          168,
-          false,
-          "mod_doc"
-        ],
-        [
-          168,
+          346,
           false,
           "decl_doc"
         ],
         [
-          171,
+          403,
           false,
           "decl_doc"
         ],
         [
-          186,
+          407,
           false,
           "decl_doc"
         ],
         [
-          196,
+          420,
           false,
           "decl_doc"
         ],
         [
-          208,
+          433,
           false,
           "decl_doc"
         ],
         [
-          230,
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
           false,
           "mod_doc"
         ],
         [
-          230,
+          490,
           false,
           "decl_doc"
         ],
         [
-          232,
+          507,
           false,
           "decl_doc"
         ],
         [
-          234,
+          519,
           false,
           "decl_doc"
         ],
         [
-          259,
+          529,
           false,
           "decl_doc"
         ],
         [
-          279,
+          555,
           false,
           "decl_doc"
         ],
         [
-          285,
+          576,
           false,
           "decl_doc"
         ],
         [
-          291,
-          false,
-          "mod_doc"
-        ],
-        [
-          310,
+          589,
           false,
           "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ClimbToSquare/ExactFamilies.lean": {
-      "code_sha256": "d27d67fa5652ba23b362a6ff16a8fd16b0d4c1765216a32c2ea0842eb31a1695",
-      "code_lines": 374,
-      "doc_slots": [
+        ],
         [
-          3,
+          608,
           false,
           "mod_doc"
         ],
         [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
+          608,
           false,
           "decl_doc"
         ],
         [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "mod_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "mod_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "mod_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ClimbToSquare/ExamplesAndCensus.lean": {
-      "code_sha256": "05aa7eed5105a1aabe071b47cf8d841f0866bc734ad8b7a5b82d352e72f24e61",
-      "code_lines": 510,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          186,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          224,
-          false,
-          "mod_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          261,
-          false,
-          "decl_doc"
-        ],
-        [
-          271,
-          false,
-          "decl_doc"
-        ],
-        [
-          278,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          342,
-          false,
-          "decl_doc"
-        ],
-        [
-          354,
-          false,
-          "decl_doc"
-        ],
-        [
-          380,
-          false,
-          "mod_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          417,
-          false,
-          "decl_doc"
-        ],
-        [
-          446,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          505,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ClimbToSquare/InjectivityAndChains.lean": {
-      "code_sha256": "8525fcbbdf4e16b9e9ddcfa37d9d28363e0d50333108a6b6e6bc48cfe4de4ba6",
-      "code_lines": 627,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          110,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "mod_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "decl_doc"
-        ],
-        [
-          293,
-          false,
-          "mod_doc"
-        ],
-        [
-          293,
-          false,
-          "decl_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ],
-        [
-          297,
-          false,
-          "decl_doc"
-        ],
-        [
-          331,
-          false,
-          "decl_doc"
-        ],
-        [
-          345,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          406,
-          false,
-          "decl_doc"
-        ],
-        [
-          419,
-          false,
-          "decl_doc"
-        ],
-        [
-          432,
-          false,
-          "decl_doc"
-        ],
-        [
-          454,
-          false,
-          "decl_doc"
-        ],
-        [
-          477,
-          false,
-          "mod_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          506,
-          false,
-          "decl_doc"
-        ],
-        [
-          518,
-          false,
-          "decl_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          554,
-          false,
-          "decl_doc"
-        ],
-        [
-          575,
-          false,
-          "decl_doc"
-        ],
-        [
-          588,
-          false,
-          "decl_doc"
-        ],
-        [
-          607,
-          false,
-          "mod_doc"
-        ],
-        [
-          607,
-          false,
-          "decl_doc"
-        ],
-        [
-          621,
+          622,
           false,
           "decl_doc"
         ]
@@ -1021,101 +1134,101 @@
       "unclosed_string": false
     },
     "ClimbToSquare/NoEternalAffine.lean": {
-      "code_sha256": "22346b2cfa2ecdd5226cd9e33995e09b8e79c0704596226a5e3dbad13a5a8e4f",
-      "code_lines": 725,
+      "code_sha256": "cfaff944e68419517922d673bac4cfe2671493f25015be442243c54b626999cf",
+      "code_lines": 741,
       "doc_slots": [
         [
-          5,
+          12,
           false,
           "mod_doc"
         ],
         [
-          7,
+          14,
           false,
           "mod_doc"
         ],
         [
-          7,
+          14,
           false,
           "decl_doc"
         ],
         [
-          80,
+          87,
           false,
           "mod_doc"
         ],
         [
-          80,
+          87,
           false,
           "decl_doc"
         ],
         [
-          83,
+          90,
           false,
           "decl_doc"
         ],
         [
-          150,
+          157,
           false,
           "decl_doc"
         ],
         [
-          233,
+          240,
           false,
           "mod_doc"
         ],
         [
-          233,
+          240,
           false,
           "decl_doc"
         ],
         [
-          313,
+          320,
           false,
           "decl_doc"
         ],
         [
-          573,
+          589,
           false,
           "mod_doc"
         ],
         [
-          573,
+          589,
           false,
           "decl_doc"
         ],
         [
-          603,
+          619,
           false,
           "decl_doc"
         ],
         [
-          623,
+          639,
           false,
           "decl_doc"
         ],
         [
-          626,
+          642,
           false,
           "decl_doc"
         ],
         [
-          628,
+          644,
           false,
           "decl_doc"
         ],
         [
-          631,
+          647,
           false,
           "decl_doc"
         ],
         [
-          696,
+          712,
           false,
           "decl_doc"
         ],
         [
-          716,
+          732,
           false,
           "decl_doc"
         ]
@@ -1125,51 +1238,51 @@
       "unclosed_string": false
     },
     "ClimbToSquare/PaperDraft2.lean": {
-      "code_sha256": "fcc1918f749e4cdf5b68e864299884576cb606767ca1cfb1fa829a5ede085999",
-      "code_lines": 213,
+      "code_sha256": "9bbf11367b9cd1abb2107bb287d895440fd8877d2404ef04b0a607611339d1a0",
+      "code_lines": 212,
       "doc_slots": [
         [
-          3,
+          2,
           false,
           "mod_doc"
         ],
         [
-          5,
+          4,
           false,
           "decl_doc"
         ],
         [
-          8,
+          7,
           false,
           "decl_doc"
         ],
         [
-          31,
+          30,
           false,
           "decl_doc"
         ],
         [
-          45,
+          44,
           false,
           "decl_doc"
         ],
         [
-          77,
+          76,
           false,
           "decl_doc"
         ],
         [
-          150,
+          149,
           false,
           "decl_doc"
         ],
         [
-          168,
+          167,
           false,
           "decl_doc"
         ],
         [
-          183,
+          182,
           false,
           "decl_doc"
         ]
@@ -1179,11 +1292,11 @@
       "unclosed_string": false
     },
     "ClimbToSquare/Sanity.lean": {
-      "code_sha256": "903e7804b06a437a3ed3d25f608a16629bf43690ea87f7e17ab5565975683f5c",
-      "code_lines": 172,
+      "code_sha256": "ddafb6474d9bccb32c373ad744477ef2338e9e3dfc194f2afb371747661ba32b",
+      "code_lines": 184,
       "doc_slots": [
         [
-          3,
+          4,
           false,
           "mod_doc"
         ]
@@ -1193,11 +1306,11 @@
       "unclosed_string": false
     },
     "ClimbToSquare/Verify.lean": {
-      "code_sha256": "cf88aec83e5237f6b477441f7ddd3f01d419f54c9d8af2e457fc3094bb3a74a6",
-      "code_lines": 149,
+      "code_sha256": "cfc697c39588b40b303703621fa602c58afa1d0d415795201b5dacdbbd70ce25",
+      "code_lines": 158,
       "doc_slots": [
         [
-          2,
+          3,
           false,
           "mod_doc"
         ]
@@ -1235,69 +1348,73 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "ClimbToSquareSanity.leftover_affirm",
-      "ClimbToSquareSanity.leftover_neg",
-      "ClimbToSquareSanity.step_affirm",
-      "ClimbToSquareSanity.step_neg",
-      "ClimbToSquareSanity.brocardStep_affirm",
-      "ClimbToSquareSanity.brocardStep_neg",
-      "ClimbToSquareSanity.plusTwoStep_affirm",
-      "ClimbToSquareSanity.plusTwoStep_neg",
-      "ClimbToSquareSanity.twiceStep_affirm",
-      "ClimbToSquareSanity.twiceStep_neg",
-      "ClimbToSquareSanity.isSquare_affirm",
-      "ClimbToSquareSanity.isSquare_neg",
-      "ClimbToSquareSanity.climbToSquareConjecture_affirm",
-      "ClimbToSquareSanity.climbToSquareConjecture_neg",
-      "ClimbToSquareSanity.toClock_affirm",
-      "ClimbToSquareSanity.toClock_neg",
-      "ClimbToSquareSanity.clockStep_affirm",
-      "ClimbToSquareSanity.clockStep_neg",
-      "ClimbToSquareSanity.blockFinset_affirm",
-      "ClimbToSquareSanity.blockFinset_neg",
-      "ClimbToSquareSanity.sourceFinset_affirm",
-      "ClimbToSquareSanity.sourceFinset_neg",
-      "ClimbToSquareSanity.blockWrapExp_affirm",
-      "ClimbToSquareSanity.blockWrapExp_neg",
-      "ClimbToSquareSanity.blockJumpState_affirm",
-      "ClimbToSquareSanity.blockJumpState_neg",
-      "ClimbToSquareSanity.orbitBlockState_affirm",
-      "ClimbToSquareSanity.orbitBlockState_neg",
-      "ClimbToSquareSanity.orbitBlockExp_affirm",
-      "ClimbToSquareSanity.orbitBlockExp_neg",
-      "ClimbToSquareSanity.door_mutant_rejected",
-      "ClimbToSquareSanity.blockWrapExp_exists_nonvacuous",
-      "ClimbToSquareSanity.lt_step_nonvacuous",
-      "ClimbToSquareSanity.no_cycles_nonvacuous",
-      "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-      "ClimbToSquareSanity.step_door_nonvacuous",
-      "ClimbToSquareSanity.toClock_step_nonvacuous",
-      "ClimbToSquareSanity.brocardStep_iterate_eq_step_add_one_nonvacuous",
-      "ClimbToSquareSanity.not_isSquare_brocardStep_iterate_nonvacuous",
-      "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-      "ClimbToSquareSanity.twiceStep_eternal_orbit_nonvacuous",
-      "ClimbToSquareSanity.twiceStep_eternal_never_square_nonvacuous",
-      "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-      "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-      "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-      "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
       "ClimbToSquareSanity.landing_sq_injective_nonvacuous",
       "ClimbToSquareSanity.one_block_law_nonvacuous",
-      "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-      "ClimbToSquareSanity.family_mersenne_nonvacuous",
-      "ClimbToSquareSanity.family_pow2_sub_two_nonvacuous",
-      "ClimbToSquareSanity.family_deficit_source_nonvacuous",
-      "ClimbToSquareSanity.orbitBlockState_rec_nonvacuous",
+      "ClimbToSquareSanity.isSource_affirm",
+      "ClimbToSquareSanity.toClock_step_nonvacuous",
+      "ClimbToSquareSanity.twiceStep_eternal_orbit_nonvacuous",
+      "ClimbToSquareSanity.lt_step_nonvacuous",
+      "ClimbToSquareSanity.all_lt_10000_land_nonvacuous",
+      "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
+      "ClimbToSquareSanity.toClock_affirm",
+      "ClimbToSquareSanity.blockFinset_affirm",
+      "ClimbToSquareSanity.door_mutant_rejected",
+      "ClimbToSquareSanity.blockWrapExp_affirm",
       "ClimbToSquareSanity.no_eventually_periodic_block_pattern_nonvacuous",
-      "ClimbToSquareSanity.all_lt_10000_land_nonvacuous"
+      "ClimbToSquareSanity.step_neg",
+      "ClimbToSquareSanity.climbToSquareConjecture_neg",
+      "ClimbToSquareSanity.family_mersenne_nonvacuous",
+      "ClimbToSquareSanity.twiceStep_neg",
+      "ClimbToSquareSanity.no_cycles_nonvacuous",
+      "ClimbToSquareSanity.family_deficit_source_nonvacuous",
+      "ClimbToSquareSanity.twiceStep_eternal_never_square_nonvacuous",
+      "ClimbToSquareSanity.blockFinset_neg",
+      "ClimbToSquareSanity.sourceFinset_neg",
+      "ClimbToSquareSanity.blockJumpState_neg",
+      "ClimbToSquareSanity.plusTwoStep_affirm",
+      "ClimbToSquareSanity.clockStep_neg",
+      "ClimbToSquareSanity.orbitBlockState_neg",
+      "ClimbToSquareSanity.step_door_nonvacuous",
+      "ClimbToSquareSanity.toClock_neg",
+      "ClimbToSquareSanity.blockWrapExp_neg",
+      "ClimbToSquareSanity.blockJumpState_affirm",
+      "ClimbToSquareSanity.step_affirm",
+      "ClimbToSquareSanity.orbitBlockState_rec_nonvacuous",
+      "ClimbToSquareSanity.sourceFinset_affirm",
+      "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
+      "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
+      "ClimbToSquareSanity.leftover_affirm",
+      "ClimbToSquareSanity.isSource_neg",
+      "ClimbToSquareSanity.isSquare_neg",
+      "ClimbToSquareSanity.family_pow2_sub_two_nonvacuous",
+      "ClimbToSquareSanity.orbitBlockExp_affirm",
+      "ClimbToSquareSanity.blockWrapExp_exists_nonvacuous",
+      "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
+      "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
+      "ClimbToSquareSanity.fromClock_neg",
+      "ClimbToSquareSanity.fromClock_affirm",
+      "ClimbToSquareSanity.leftover_neg",
+      "ClimbToSquareSanity.not_isSquare_brocardStep_iterate_nonvacuous",
+      "ClimbToSquareSanity.brocardStep_neg",
+      "ClimbToSquareSanity.climbToSquareConjecture_affirm",
+      "ClimbToSquareSanity.orbitBlockExp_neg",
+      "ClimbToSquareSanity.brocardStep_iterate_eq_step_add_one_nonvacuous",
+      "ClimbToSquareSanity.twiceStep_affirm",
+      "ClimbToSquareSanity.orbitBlockState_affirm",
+      "ClimbToSquareSanity.clockStep_affirm",
+      "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
+      "ClimbToSquareSanity.isSquare_affirm",
+      "ClimbToSquareSanity.brocardStep_affirm",
+      "ClimbToSquareSanity.plusTwoStep_neg",
+      "ClimbToSquareSanity.isSquare_step_iff_nonvacuous"
     ],
-    "nonvacuous_witnesses": 24,
+    "nonvacuous_witnesses": 12,
     "positive_tests": 17,
-    "negative_tests": 14,
+    "negative_tests": 18,
     "errors": []
   },
-  "declarations_verified": 147,
-  "axioms_stdout_sha256": "52f2a442051fac56cdda60a89600c64ac0bef22974694522d814a8e2b3bb8172",
+  "declarations_verified": 155,
+  "axioms_stdout_sha256": "1f4d6e4d2544971c433d6ae9d1c6ee9a95142fe84df1868f278dcd312b6a0f4f",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1447,8 +1564,17 @@
       "ClimbToSquare.slow_start_2602": "And (Eq (Nat.iterate ClimbToSquare.step 78220 2602) (instHMul.hMul 39252 39252))   (∀ (i : Nat), instLTNat.lt i 78220 → Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i 2602)))",
       "ClimbToSquare.slow_start_sq_51": "And (Eq (Nat.iterate ClimbToSquare.step 78221 (instHMul.hMul 51 51)) (instHMul.hMul 39252 39252))   (∀ (i : Nat),     instLENat.le 1 i →       instLTNat.lt i 78221 → Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i (instHMul.hMul 51 51))))",
       "ClimbToSquare.all_lt_10000_land": "∀ (n : Nat),   instLTNat.lt n 10000 →     Exists fun t => And (instLENat.le 1 t) (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step t n))",
-      "ClimbToSquare.all_le_3000_land": "∀ (n : Nat), instLENat.le n 3000 → Exists fun t => ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step t n)"
+      "ClimbToSquare.all_le_3000_land": "∀ (n : Nat), instLENat.le n 3000 → Exists fun t => ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step t n)",
+      "ClimbToSquare.toClock_door": "∀ (s : Nat),   Eq (ClimbToSquare.toClock (instHAdd.hAdd (instHMul.hMul s s) s))     { fst := instHAdd.hAdd s 1, snd := instHAdd.hAdd (instHMul.hMul 2 s) 1 }",
+      "ClimbToSquare.conjecture_iff_brocard_hits_sq_add_one_pos": "Iff ClimbToSquare.ClimbToSquareConjecture   (∀ (m : Nat),     instLENat.le 2 m →       Not (ClimbToSquare.IsSquare m) →         Exists fun t =>           Exists fun k =>             And (instLENat.le 1 k)               (Eq (Nat.iterate ClimbToSquare.brocardStep t m) (instHAdd.hAdd (instHMul.hMul k k) 1)))",
+      "ClimbToSquare.one_block_law_sq_pos": "∀ (t : Nat),   instLENat.le 1 t →     Iff       (Exists fun k =>         And (instLENat.le 1 k)           (Eq (Nat.iterate ClimbToSquare.step k (instHMul.hMul t t))             (instHMul.hMul (instHAdd.hAdd t 1) (instHAdd.hAdd t 1))))       (Exists fun j => And (instLENat.le 1 j) (Eq (instHAdd.hAdd t 1) (instHPow.hPow 2 j)))",
+      "ClimbToSquare.paper_prop1_structure": "And (∀ (n : Nat), instLTNat.lt n (ClimbToSquare.step n))   (And (∀ (n t : Nat), instLTNat.lt 0 t → Ne (Nat.iterate ClimbToSquare.step t n) n)     (And (∀ (n : Nat), Iff (ClimbToSquare.IsSquare (ClimbToSquare.step n)) (Eq (ClimbToSquare.leftover n) n.sqrt))       (And         (∀ (n : Nat),           Iff (ClimbToSquare.IsSquare (ClimbToSquare.step n))             (Exists fun s => Eq n (instHAdd.hAdd (instHMul.hMul s s) s)))         (And           (∀ (s : Nat),             Eq (ClimbToSquare.step (instHAdd.hAdd (instHMul.hMul s s) s))               (instHMul.hMul (instHAdd.hAdd s 1) (instHAdd.hAdd s 1)))           (And (∀ (n : Nat), Ne (ClimbToSquare.step n) 0)             (And               (∀ (n : Nat),                 And (instLENat.le 1 (ClimbToSquare.toClock n).fst)                   (And (instLENat.le (ClimbToSquare.toClock n).fst (ClimbToSquare.toClock n).snd)                     (Odd (ClimbToSquare.toClock n).snd)))               (And (∀ (n : Nat), Eq (ClimbToSquare.fromClock (ClimbToSquare.toClock n)) n)                 (And                   (∀ (h m : Nat),                     instLENat.le 1 h →                       instLENat.le h m →                         Odd m →                           Eq (ClimbToSquare.toClock (ClimbToSquare.fromClock { fst := h, snd := m }))                             { fst := h, snd := m })                   (And                     (∀ (n : Nat),                       Eq (ClimbToSquare.toClock (ClimbToSquare.step n))                         (ClimbToSquare.clockStep (ClimbToSquare.toClock n)))                     (And (∀ (n : Nat), Iff (ClimbToSquare.IsSquare n) (Eq (ClimbToSquare.toClock n).fst 1))                       (And                         (∀ (s : Nat),                           Eq (ClimbToSquare.toClock (instHAdd.hAdd (instHMul.hMul s s) s))                             { fst := instHAdd.hAdd s 1, snd := instHAdd.hAdd (instHMul.hMul 2 s) 1 })                         (And                           (∀ (x : Nat),                             Not (ClimbToSquare.IsSquare (instHAdd.hAdd x 1)) →                               Eq (instHAdd.hAdd (ClimbToSquare.step x) 1)                                 (ClimbToSquare.brocardStep (instHAdd.hAdd x 1)))                           (And                             (∀ (n : Nat),                               Not (ClimbToSquare.IsSquare n) →                                 ∀ (t : Nat), Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.brocardStep t n)))                             (And (∀ (n : Nat), Not (ClimbToSquare.IsSquare (ClimbToSquare.plusTwoStep n)))                               (And                                 (∀ (x : Nat),                                   Not (ClimbToSquare.IsSquare (instHAdd.hAdd x 1)) →                                     ∀ (t : Nat),                                       Eq (Nat.iterate ClimbToSquare.brocardStep t (instHAdd.hAdd x 1))                                         (instHAdd.hAdd (Nat.iterate ClimbToSquare.step t x) 1))                                 (And                                   (Iff ClimbToSquare.ClimbToSquareConjecture                                     (∀ (m : Nat),                                       instLENat.le 2 m →                                         Not (ClimbToSquare.IsSquare m) →                                           Exists fun t =>                                             Exists fun k =>                                               And (instLENat.le 1 k)                                                 (Eq (Nat.iterate ClimbToSquare.brocardStep t m)                                                   (instHAdd.hAdd (instHMul.hMul k k) 1))))                                   (∀ (k : Nat),                                     instLENat.le 1 k →                                       ∀ (t : Nat),                                         And                                           (Eq                                             (Nat.iterate ClimbToSquare.twiceStep t                                               (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul k k) k) 1))                                             (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd k t) (instHAdd.hAdd k t))                                               (instHAdd.hAdd (instHAdd.hAdd k t) 1)))                                           (Not                                             (ClimbToSquare.IsSquare                                               (Nat.iterate ClimbToSquare.twiceStep t                                                 (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul k k) k)                                                   1)))))))))))))))))))))",
+      "ClimbToSquare.paper_prop2_chains_blocks": "And (Function.Injective ClimbToSquare.step)   (And     (∀ (y : Nat),       Iff (∀ (n : Nat), Ne (ClimbToSquare.step n) y)         (Exists fun r => And (instLENat.le 1 r) (Eq y (instHSub.hSub (instHMul.hMul r r) 1))))     (And       (∀ (n : Nat),         ExistsUnique fun p => And (ClimbToSquare.IsSource p.fst) (Eq (Nat.iterate ClimbToSquare.step p.snd p.fst) n))       (And         (∀ (s c : Nat),           Iff             (And (ClimbToSquare.IsSource c)               (Exists fun n =>                 And (SetLike.instMembership.mem (ClimbToSquare.blockFinset s) n)                   (Exists fun t => Eq (Nat.iterate ClimbToSquare.step t c) n)))             (SetLike.instMembership.mem (ClimbToSquare.sourceFinset s) c))         (And (∀ (s : Nat), Eq (ClimbToSquare.sourceFinset s).card (instHAdd.hAdd s 1))           (And             (∀ (s c : Nat),               SetLike.instMembership.mem (ClimbToSquare.sourceFinset s) c →                 ExistsUnique fun k =>                   And (instLENat.le k s)                     (Exists fun t =>                       Eq (Nat.iterate ClimbToSquare.step t c) (instHAdd.hAdd (instHMul.hMul s s) (instHMul.hMul 2 k))))             (And               (∀ (s d : Nat),                 instLENat.le d (instHMul.hMul 2 s) →                   Exists fun k =>                     And (instLENat.le k s)                       (Exists fun i =>                         Eq (Nat.iterate ClimbToSquare.step i (instHAdd.hAdd (instHMul.hMul s s) (instHMul.hMul 2 k)))                           (instHAdd.hAdd (instHMul.hMul s s) d)))               (And                 (∀ (s k₁ k₂ : Nat),                   instLENat.le k₁ s →                     instLENat.le k₂ s →                       ∀ (c : Nat),                         ClimbToSquare.IsSource c →                           (Exists fun t₁ =>                               Eq (Nat.iterate ClimbToSquare.step t₁ c)                                 (instHAdd.hAdd (instHMul.hMul s s) (instHMul.hMul 2 k₁))) →                             (Exists fun t₂ =>                                 Eq (Nat.iterate ClimbToSquare.step t₂ c)                                   (instHAdd.hAdd (instHMul.hMul s s) (instHMul.hMul 2 k₂))) →                               Eq k₁ k₂)                 (And                   (∀ (n : Nat),                     Or (Eq (ClimbToSquare.step n).sqrt n.sqrt)                       (Eq (ClimbToSquare.step n).sqrt (instHAdd.hAdd n.sqrt 1)))                   (And                     (∀ (s : Nat),                       Eq                         (Finset.image ClimbToSquare.step                           (Finset.filter (fun n => Eq (ClimbToSquare.step n).sqrt (instHAdd.hAdd s 1))                             (ClimbToSquare.blockFinset s)))                         (Finset.image                           (fun k =>                             instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd s 1) (instHAdd.hAdd s 1)) (instHMul.hMul 2 k))                           (Finset.range (instHAdd.hAdd s 1))))                     (And                       (∀ (s : Nat),                         Eq                           (Finset.filter (fun n => ClimbToSquare.IsSquare (ClimbToSquare.step n))                             (ClimbToSquare.blockFinset s))                           (Finset.instSingleton.singleton (instHAdd.hAdd (instHMul.hMul s s) s)))                       (And                         (∀ (s : Nat),                           ExistsUnique fun k =>                             And (instLENat.le k s)                               (Exists fun j =>                                 Eq (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHPow.hPow 2 j))                                   (instHAdd.hAdd s 1)))                         (And                           (Iff ClimbToSquare.ClimbToSquareConjecture                             (∀ (r : Nat),                               instLENat.le 1 r →                                 ∀ (M : Nat),                                   Exists fun t =>                                     And (GE.ge t M)                                       (ClimbToSquare.IsSquare                                         (Nat.iterate ClimbToSquare.step t (instHSub.hSub (instHMul.hMul r r) 1)))))                           (∀ (t₁ t₂ k₁ k₂ r : Nat),                             instLENat.le 1 k₁ →                               instLENat.le 1 k₂ →                                 Eq (Nat.iterate ClimbToSquare.step k₁ (instHMul.hMul t₁ t₁)) (instHMul.hMul r r) →                                   Eq (Nat.iterate ClimbToSquare.step k₂ (instHMul.hMul t₂ t₂)) (instHMul.hMul r r) →                                     (∀ (i : Nat),                                         instLENat.le 1 i →                                           instLTNat.lt i k₁ →                                             Not                                               (ClimbToSquare.IsSquare                                                 (Nat.iterate ClimbToSquare.step i (instHMul.hMul t₁ t₁)))) →                                       (∀ (i : Nat),                                           instLENat.le 1 i →                                             instLTNat.lt i k₂ →                                               Not                                                 (ClimbToSquare.IsSquare                                                   (Nat.iterate ClimbToSquare.step i (instHMul.hMul t₂ t₂)))) →                                         And (Eq t₁ t₂) (Eq k₁ k₂))))))))))))))",
+      "ClimbToSquare.paper_prop3_exact_families": "And   (∀ (s d : Nat),     instLENat.le d (instHMul.hMul 2 s) →       Iff         (Exists fun t =>           And (instLENat.le 1 t)             (Eq (Nat.iterate ClimbToSquare.step t (instHAdd.hAdd (instHMul.hMul s s) d))               (instHMul.hMul (instHAdd.hAdd s 1) (instHAdd.hAdd s 1))))         (Exists fun j => Eq (instHMul.hMul (instHAdd.hAdd d 1) (instHPow.hPow 2 j)) (instHAdd.hAdd s 1)))   (And     (∀ (t : Nat),       instLENat.le 1 t →         Iff           (Exists fun k =>             And (instLENat.le 1 k)               (Eq (Nat.iterate ClimbToSquare.step k (instHMul.hMul t t))                 (instHMul.hMul (instHAdd.hAdd t 1) (instHAdd.hAdd t 1))))           (Exists fun j => And (instLENat.le 1 j) (Eq (instHAdd.hAdd t 1) (instHPow.hPow 2 j))))     (And       (∀ (k : Nat),         instLENat.le 1 k →           And             (Eq               (Nat.iterate ClimbToSquare.step (instHAdd.hAdd k 1)                 (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) 1) (instHSub.hSub (instHPow.hPow 2 k) 1)))               (instHMul.hMul (instHPow.hPow 2 k) (instHPow.hPow 2 k)))             (∀ (i : Nat),               instLENat.le 1 i →                 instLTNat.lt i (instHAdd.hAdd k 1) →                   Not                     (ClimbToSquare.IsSquare                       (Nat.iterate ClimbToSquare.step i                         (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) 1) (instHSub.hSub (instHPow.hPow 2 k) 1))))))       (And         (∀ (k : Nat),           instLENat.le 2 k →             And               (Eq                 (Nat.iterate ClimbToSquare.step (instHAdd.hAdd (instHMul.hMul 2 k) 2)                   (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) 2) (instHSub.hSub (instHPow.hPow 2 k) 2)))                 (instHMul.hMul (instHAdd.hAdd (instHPow.hPow 2 k) 1) (instHAdd.hAdd (instHPow.hPow 2 k) 1)))               (∀ (i : Nat),                 instLENat.le 1 i →                   instLTNat.lt i (instHAdd.hAdd (instHMul.hMul 2 k) 2) →                     Not                       (ClimbToSquare.IsSquare                         (Nat.iterate ClimbToSquare.step i                           (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) 2)                             (instHSub.hSub (instHPow.hPow 2 k) 2))))))         (∀ (k : Nat),           instLENat.le 2 k →             And               (Eq                 (Nat.iterate ClimbToSquare.step k                   (instHSub.hSub                     (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) k) (instHSub.hSub (instHPow.hPow 2 k) k)) 1))                 (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) 1) (instHSub.hSub (instHPow.hPow 2 k) 1)))               (∀ (i : Nat),                 instLTNat.lt i k →                   Not                     (ClimbToSquare.IsSquare                       (Nat.iterate ClimbToSquare.step i                         (instHSub.hSub                           (instHMul.hMul (instHSub.hSub (instHPow.hPow 2 k) k) (instHSub.hSub (instHPow.hPow 2 k) k))                           1))))))))",
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": "And   (∀ (n K P : Nat),     instLENat.le 1 P →       Not         (∀ (k : Nat),           Eq (ClimbToSquare.orbitBlockExp n (instHAdd.hAdd (instHAdd.hAdd K k) P))             (ClimbToSquare.orbitBlockExp n (instHAdd.hAdd K k))))   (And     (∀ (e h m : Nat → Nat) (P : Nat),       instLENat.le 1 P →         (∀ (k : Nat), instLENat.le 1 (e k)) →           (∀ (k : Nat), Eq (e (instHAdd.hAdd k P)) (e k)) →             (∀ (k : Nat), Eq (m (instHAdd.hAdd k 1)) (instHAdd.hAdd (m k) 2)) →               (∀ (k : Nat), instLENat.le (h k) (m k)) →                 (∀ (k : Nat),                     Eq (h (instHAdd.hAdd k 1)).cast                       (instHSub.hSub (instHMul.hMul (instHPow.hPow 2 (e k)) (h k).cast) (m k).cast)) →                   False)     (∀ (n K P : Nat),       instLENat.le 1 P →         ∀ (α β : Rat) (e : Nat → Nat),           (∀ (k : Nat), Eq (e (instHAdd.hAdd k P)) (e k)) →             (∀ (k : Nat), Eq (ClimbToSquare.orbitBlockExp n (instHAdd.hAdd K k)) (e k)) →               (∀ (k : Nat),                   Eq (ClimbToSquare.orbitBlockState n (instHAdd.hAdd K (instHMul.hMul k P))).snd.cast                     (instHAdd.hAdd                       (instHMul.hMul α                         (instHAdd.hAdd                             (instHMul.hMul 2                               (ClimbToSquare.orbitBlockState n (instHAdd.hAdd K (instHMul.hMul k P))).fst)                             1).cast)                       β)) →                 False))",
+      "ClimbToSquare.paper_prop5_kernel_verification": "And   (∀ (n : Nat),     instLTNat.lt n 10000 →       Exists fun t => And (instLENat.le 1 t) (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step t n)))   (And (∀ (n : Nat), instLENat.le n 3000 → Exists fun t => ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step t n))     (And       (And (Eq (Nat.iterate ClimbToSquare.step 78220 2602) (instHMul.hMul 39252 39252))         (∀ (i : Nat), instLTNat.lt i 78220 → Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i 2602))))       (And         (And (Eq (Nat.iterate ClimbToSquare.step 78221 (instHMul.hMul 51 51)) (instHMul.hMul 39252 39252))           (∀ (i : Nat),             instLENat.le 1 i →               instLTNat.lt i 78221 →                 Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i (instHMul.hMul 51 51)))))         (And           (And (Eq (Nat.iterate ClimbToSquare.step 2660 (instHMul.hMul 18 18)) (instHMul.hMul 1362 1362))             (∀ (i : Nat),               instLENat.le 1 i →                 instLTNat.lt i 2660 →                   Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i (instHMul.hMul 18 18)))))           (And (And (Eq (ClimbToSquare.step 2) 4) (Eq (Nat.iterate ClimbToSquare.step 1 2) (instHMul.hMul 2 2)))             (And               (And (Eq (ClimbToSquare.step 3) 6)                 (And (Eq (ClimbToSquare.step 6) 9) (Eq (Nat.iterate ClimbToSquare.step 2 3) (instHMul.hMul 3 3))))               (And                 (And                   (Eq                     (List.cons 5                       (List.cons (ClimbToSquare.step 5)                         (List.cons (Nat.iterate ClimbToSquare.step 2 5)                           (List.cons (Nat.iterate ClimbToSquare.step 3 5)                             (List.cons (Nat.iterate ClimbToSquare.step 4 5)                               (List.cons (Nat.iterate ClimbToSquare.step 5 5) List.nil))))))                     (List.cons 5 (List.cons 7 (List.cons 11 (List.cons 14 (List.cons 20 (List.cons 25 List.nil)))))))                   (Eq (Nat.iterate ClimbToSquare.step 5 5) (instHMul.hMul 5 5)))                 (And                   (And                     (Eq                       (List.cons 7                         (List.cons (ClimbToSquare.step 7)                           (List.cons (Nat.iterate ClimbToSquare.step 2 7)                             (List.cons (Nat.iterate ClimbToSquare.step 3 7)                               (List.cons (Nat.iterate ClimbToSquare.step 4 7) List.nil)))))                       (List.cons 7 (List.cons 11 (List.cons 14 (List.cons 20 (List.cons 25 List.nil))))))                     (Eq (Nat.iterate ClimbToSquare.step 4 7) (instHMul.hMul 5 5)))                   (And                     (Eq                       (List.cons (ClimbToSquare.toClock 7)                         (List.cons (ClimbToSquare.toClock (ClimbToSquare.step 7))                           (List.cons (ClimbToSquare.toClock (Nat.iterate ClimbToSquare.step 2 7))                             (List.cons (ClimbToSquare.toClock (Nat.iterate ClimbToSquare.step 3 7))                               (List.cons (ClimbToSquare.toClock (Nat.iterate ClimbToSquare.step 4 7)) List.nil)))))                       (List.cons { fst := 4, snd := 5 }                         (List.cons { fst := 3, snd := 7 }                           (List.cons { fst := 6, snd := 7 }                             (List.cons { fst := 5, snd := 9 } (List.cons { fst := 1, snd := 11 } List.nil))))))                     (And                       (Eq                         (List.map ClimbToSquare.step                           (List.cons 2                             (List.cons 6                               (List.cons 12 (List.cons 20 (List.cons 30 (List.cons 42 (List.cons 56 List.nil))))))))                         (List.cons 4                           (List.cons 9                             (List.cons 16 (List.cons 25 (List.cons 36 (List.cons 49 (List.cons 64 List.nil))))))))                       (And                         (And (Eq (ClimbToSquare.step 15) 22)                           (And (Eq (ClimbToSquare.step 22) 29)                             (And (Eq (Nat.iterate ClimbToSquare.step 26 15) 342)                               (And (Eq (Nat.iterate ClimbToSquare.step 27 15) (instHMul.hMul 19 19))                                 (∀ (i : Nat),                                   instLTNat.lt i 27 →                                     Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.step i 15)))))))                         (And                           (Eq (List.map (fun t => Nat.iterate ClimbToSquare.brocardStep t 7) (List.range 21))                             (List.cons 7                               (List.cons 10                                 (List.cons 11                                   (List.cons 13                                     (List.cons 17                                       (List.cons 18                                         (List.cons 20                                           (List.cons 24                                             (List.cons 32                                               (List.cons 39                                                 (List.cons 42                                                   (List.cons 48                                                     (List.cons 60                                                       (List.cons 71                                                         (List.cons 78                                                           (List.cons 92                                                             (List.cons 103                                                               (List.cons 106                                                                 (List.cons 112                                                                   (List.cons 124                                                                     (List.cons 127 List.nil))))))))))))))))))))))                           (And (∀ (t : Nat), Not (ClimbToSquare.IsSquare (Nat.iterate ClimbToSquare.brocardStep t 7)))                             (And (Eq (Nat.iterate ClimbToSquare.step 1 (instHMul.hMul 0 0)) (instHMul.hMul 1 1))                               (And (Eq (Nat.iterate ClimbToSquare.step 2 (instHMul.hMul 1 1)) (instHMul.hMul 2 2))                                 (And (Eq (Nat.iterate ClimbToSquare.step 6 (instHMul.hMul 2 2)) (instHMul.hMul 5 5))                                   (And                                     (Eq (Nat.iterate ClimbToSquare.step 31 (instHMul.hMul 5 5)) (instHMul.hMul 20 20))                                     (And                                       (Eq (Nat.iterate ClimbToSquare.step 15 (instHMul.hMul 20 20))                                         (instHMul.hMul 24 24))                                       (Eq (Nat.iterate ClimbToSquare.step 84 (instHMul.hMul 24 24))                                         (instHMul.hMul 70 70))))))))))))))))))))"
     },
+    "verify_axiom_queries_count": 155,
     "trusted_definition_surface": [
       "ClimbToSquare.ClimbToSquareConjecture (ClimbToSquare.Defs)",
       "ClimbToSquare.ClimbToSquareConjecturePos (ClimbToSquare.Defs)",
@@ -1509,7 +1635,9 @@
       "ClimbToSquare.twiceStep (ClimbToSquare.Defs)"
     ],
     "custom_definition_count": 57,
-    "spec_comparator_checked": 47,
+    "spec_comparator_checked": 53,
+    "spec_comparator_theorems_checked": 35,
+    "spec_comparator_definitions_checked": 18,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1546,7 +1674,12 @@
       "ClimbToSquare.all_lt_10000_land": "∀ n < 10000, ∃ (t : ℕ), 1 ≤ t ∧ ClimbToSquare.IsSquare (ClimbToSquare.step^[t] n)",
       "ClimbToSquare.slow_start_2602": "ClimbToSquare.step^[78220] 2602 = 39252 * 39252 ∧ ∀ i < 78220, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] 2602)",
       "ClimbToSquare.slow_start_sq_51": "ClimbToSquare.step^[78221] (51 * 51) = 39252 * 39252 ∧ ∀ (i : ℕ), 1 ≤ i → i < 78221 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (51 * 51))",
-      "ClimbToSquare.example_record_sq_18": "ClimbToSquare.step^[2660] (18 * 18) = 1362 * 1362 ∧ ∀ (i : ℕ), 1 ≤ i → i < 2660 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (18 * 18))"
+      "ClimbToSquare.example_record_sq_18": "ClimbToSquare.step^[2660] (18 * 18) = 1362 * 1362 ∧ ∀ (i : ℕ), 1 ≤ i → i < 2660 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (18 * 18))",
+      "ClimbToSquare.paper_prop1_structure": "(∀ (n : ℕ), n < ClimbToSquare.step n) ∧ (∀ (n t : ℕ), 0 < t → ClimbToSquare.step^[t] n ≠ n) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step n) ↔ ClimbToSquare.leftover n = n.sqrt) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step n) ↔ ∃ (s : ℕ), n = s * s + s) ∧ (∀ (s : ℕ), ClimbToSquare.step (s * s + s) = (s + 1) * (s + 1)) ∧ (∀ (n : ℕ), ClimbToSquare.step n ≠ 0) ∧ (∀ (n : ℕ), 1 ≤ (ClimbToSquare.toClock n).1 ∧ (ClimbToSquare.toClock n).1 ≤ (ClimbToSquare.toClock n).2 ∧ Odd (ClimbToSquare.toClock n).2) ∧ (∀ (n : ℕ), ClimbToSquare.fromClock (ClimbToSquare.toClock n) = n) ∧ (∀ (h m : ℕ), 1 ≤ h → h ≤ m → Odd m → ClimbToSquare.toClock (ClimbToSquare.fromClock (h, m)) = (h, m)) ∧ (∀ (n : ℕ), ClimbToSquare.toClock (ClimbToSquare.step n) = ClimbToSquare.clockStep (ClimbToSquare.toClock n)) ∧ (∀ (n : ℕ), ClimbToSquare.IsSquare n ↔ (ClimbToSquare.toClock n).1 = 1) ∧ (∀ (s : ℕ), ClimbToSquare.toClock (s * s + s) = (s + 1, 2 * s + 1)) ∧ (∀ (x : ℕ), ¬ClimbToSquare.IsSquare (x + 1) → ClimbToSquare.step x + 1 = ClimbToSquare.brocardStep (x + 1)) ∧ (∀ (n : ℕ), ¬ClimbToSquare.IsSquare n → ∀ (t : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.brocardStep^[t] n)) ∧ (∀ (n : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.plusTwoStep n)) ∧ (∀ (x : ℕ), ¬ClimbToSquare.IsSquare (x + 1) → ∀ (t : ℕ), ClimbToSquare.brocardStep^[t] (x + 1) = ClimbToSquare.step^[t] x + 1) ∧ (ClimbToSquare.ClimbToSquareConjecture ↔ ∀ (m : ℕ), 2 ≤ m → ¬ClimbToSquare.IsSquare m → ∃ (t : ℕ) (k : ℕ), 1 ≤ k ∧ ClimbToSquare.brocardStep^[t] m = k * k + 1) ∧ ∀ (k : ℕ), 1 ≤ k → ∀ (t : ℕ), ClimbToSquare.twiceStep^[t] (k * k + k + 1) = (k + t) * (k + t) + (k + t + 1) ∧ ¬ClimbToSquare.IsSquare (ClimbToSquare.twiceStep^[t] (k * k + k + 1))",
+      "ClimbToSquare.paper_prop2_chains_blocks": "Function.Injective ClimbToSquare.step ∧ (∀ (y : ℕ), (∀ (n : ℕ), ClimbToSquare.step n ≠ y) ↔ ∃ (r : ℕ), 1 ≤ r ∧ y = r * r - 1) ∧ (∀ (n : ℕ), ∃! p : ℕ × ℕ, ClimbToSquare.IsSource p.1 ∧ ClimbToSquare.step^[p.2] p.1 = n) ∧ (∀ (s c : ℕ), (ClimbToSquare.IsSource c ∧ ∃ n ∈ ClimbToSquare.blockFinset s, ∃ (t : ℕ), ClimbToSquare.step^[t] c = n) ↔ c ∈ ClimbToSquare.sourceFinset s) ∧ (∀ (s : ℕ), (ClimbToSquare.sourceFinset s).card = s + 1) ∧ (∀ (s c : ℕ), c ∈ ClimbToSquare.sourceFinset s → ∃! k : ℕ, k ≤ s ∧ ∃ (t : ℕ), ClimbToSquare.step^[t] c = s * s + 2 * k) ∧ (∀ (s d : ℕ), d ≤ 2 * s → ∃ k ≤ s, ∃ (i : ℕ), ClimbToSquare.step^[i] (s * s + 2 * k) = s * s + d) ∧ (∀ (s k₁ k₂ : ℕ), k₁ ≤ s → k₂ ≤ s → ∀ (c : ℕ), ClimbToSquare.IsSource c → (∃ (t₁ : ℕ), ClimbToSquare.step^[t₁] c = s * s + 2 * k₁) → (∃ (t₂ : ℕ), ClimbToSquare.step^[t₂] c = s * s + 2 * k₂) → k₁ = k₂) ∧ (∀ (n : ℕ), (ClimbToSquare.step n).sqrt = n.sqrt ∨ (ClimbToSquare.step n).sqrt = n.sqrt + 1) ∧ (∀ (s : ℕ), Finset.image ClimbToSquare.step ({n ∈ ClimbToSquare.blockFinset s | (ClimbToSquare.step n).sqrt = s + 1}) = Finset.image (fun (k : ℕ) => (s + 1) * (s + 1) + 2 * k) (Finset.range (s + 1))) ∧ (∀ (s : ℕ), {n ∈ ClimbToSquare.blockFinset s | ClimbToSquare.IsSquare (ClimbToSquare.step n)} = {s * s + s}) ∧ (∀ (s : ℕ), ∃! k : ℕ, k ≤ s ∧ ∃ (j : ℕ), (2 * k + 1) * 2 ^ j = s + 1) ∧ (ClimbToSquare.ClimbToSquareConjecture ↔ ∀ (r : ℕ), 1 ≤ r → ∀ (M : ℕ), ∃ t ≥ M, ClimbToSquare.IsSquare (ClimbToSquare.step^[t] (r * r - 1))) ∧ ∀ (t₁ t₂ k₁ k₂ r : ℕ), 1 ≤ k₁ → 1 ≤ k₂ → ClimbToSquare.step^[k₁] (t₁ * t₁) = r * r → ClimbToSquare.step^[k₂] (t₂ * t₂) = r * r → (∀ (i : ℕ), 1 ≤ i → i < k₁ → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (t₁ * t₁))) → (∀ (i : ℕ), 1 ≤ i → i < k₂ → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (t₂ * t₂))) → t₁ = t₂ ∧ k₁ = k₂",
+      "ClimbToSquare.paper_prop3_exact_families": "(∀ (s d : ℕ), d ≤ 2 * s → ((∃ (t : ℕ), 1 ≤ t ∧ ClimbToSquare.step^[t] (s * s + d) = (s + 1) * (s + 1)) ↔ ∃ (j : ℕ), (d + 1) * 2 ^ j = s + 1)) ∧ (∀ (t : ℕ), 1 ≤ t → ((∃ (k : ℕ), 1 ≤ k ∧ ClimbToSquare.step^[k] (t * t) = (t + 1) * (t + 1)) ↔ ∃ (j : ℕ), 1 ≤ j ∧ t + 1 = 2 ^ j)) ∧ (∀ (k : ℕ), 1 ≤ k → ClimbToSquare.step^[k + 1] ((2 ^ k - 1) * (2 ^ k - 1)) = 2 ^ k * 2 ^ k ∧ ∀ (i : ℕ), 1 ≤ i → i < k + 1 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - 1) * (2 ^ k - 1)))) ∧ (∀ (k : ℕ), 2 ≤ k → ClimbToSquare.step^[2 * k + 2] ((2 ^ k - 2) * (2 ^ k - 2)) = (2 ^ k + 1) * (2 ^ k + 1) ∧ ∀ (i : ℕ), 1 ≤ i → i < 2 * k + 2 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - 2) * (2 ^ k - 2)))) ∧ ∀ (k : ℕ), 2 ≤ k → ClimbToSquare.step^[k] ((2 ^ k - k) * (2 ^ k - k) - 1) = (2 ^ k - 1) * (2 ^ k - 1) ∧ ∀ i < k, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] ((2 ^ k - k) * (2 ^ k - k) - 1))",
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": "(∀ (n K P : ℕ), 1 ≤ P → ¬∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k + P) = ClimbToSquare.orbitBlockExp n (K + k)) ∧ (∀ (e h m : ℕ → ℕ) (P : ℕ), 1 ≤ P → (∀ (k : ℕ), 1 ≤ e k) → (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), m (k + 1) = m k + 2) → (∀ (k : ℕ), h k ≤ m k) → (∀ (k : ℕ), ↑(h (k + 1)) = 2 ^ e k * ↑(h k) - ↑(m k)) → False) ∧ ∀ (n K P : ℕ), 1 ≤ P → ∀ (α β : ℚ) (e : ℕ → ℕ), (∀ (k : ℕ), e (k + P) = e k) → (∀ (k : ℕ), ClimbToSquare.orbitBlockExp n (K + k) = e k) → (∀ (k : ℕ), ↑(ClimbToSquare.orbitBlockState n (K + k * P)).2 = α * ↑(2 * (ClimbToSquare.orbitBlockState n (K + k * P)).1 + 1) + β) → False",
+      "ClimbToSquare.paper_prop5_kernel_verification": "(∀ n < 10000, ∃ (t : ℕ), 1 ≤ t ∧ ClimbToSquare.IsSquare (ClimbToSquare.step^[t] n)) ∧ (∀ n ≤ 3000, ∃ (t : ℕ), ClimbToSquare.IsSquare (ClimbToSquare.step^[t] n)) ∧ (ClimbToSquare.step^[78220] 2602 = 39252 * 39252 ∧ ∀ i < 78220, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] 2602)) ∧ (ClimbToSquare.step^[78221] (51 * 51) = 39252 * 39252 ∧ ∀ (i : ℕ), 1 ≤ i → i < 78221 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (51 * 51))) ∧ (ClimbToSquare.step^[2660] (18 * 18) = 1362 * 1362 ∧ ∀ (i : ℕ), 1 ≤ i → i < 2660 → ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] (18 * 18))) ∧ (ClimbToSquare.step 2 = 4 ∧ ClimbToSquare.step^[1] 2 = 2 * 2) ∧ (ClimbToSquare.step 3 = 6 ∧ ClimbToSquare.step 6 = 9 ∧ ClimbToSquare.step^[2] 3 = 3 * 3) ∧ ([5, ClimbToSquare.step 5, ClimbToSquare.step^[2] 5, ClimbToSquare.step^[3] 5, ClimbToSquare.step^[4] 5, ClimbToSquare.step^[5] 5] = [5, 7, 11, 14, 20, 25] ∧ ClimbToSquare.step^[5] 5 = 5 * 5) ∧ ([7, ClimbToSquare.step 7, ClimbToSquare.step^[2] 7, ClimbToSquare.step^[3] 7, ClimbToSquare.step^[4] 7] = [7, 11, 14, 20, 25] ∧ ClimbToSquare.step^[4] 7 = 5 * 5) ∧ [ClimbToSquare.toClock 7, ClimbToSquare.toClock (ClimbToSquare.step 7), ClimbToSquare.toClock (ClimbToSquare.step^[2] 7), ClimbToSquare.toClock (ClimbToSquare.step^[3] 7), ClimbToSquare.toClock (ClimbToSquare.step^[4] 7)] = [(4, 5), (3, 7), (6, 7), (5, 9), (1, 11)] ∧ List.map ClimbToSquare.step [2, 6, 12, 20, 30, 42, 56] = [4, 9, 16, 25, 36, 49, 64] ∧ (ClimbToSquare.step 15 = 22 ∧ ClimbToSquare.step 22 = 29 ∧ ClimbToSquare.step^[26] 15 = 342 ∧ ClimbToSquare.step^[27] 15 = 19 * 19 ∧ ∀ i < 27, ¬ClimbToSquare.IsSquare (ClimbToSquare.step^[i] 15)) ∧ List.map (fun (t : ℕ) => ClimbToSquare.brocardStep^[t] 7) (List.range 21) = [7, 10, 11, 13, 17, 18, 20, 24, 32, 39, 42, 48, 60, 71, 78, 92, 103, 106, 112, 124, 127] ∧ (∀ (t : ℕ), ¬ClimbToSquare.IsSquare (ClimbToSquare.brocardStep^[t] 7)) ∧ ClimbToSquare.step^[1] (0 * 0) = 1 * 1 ∧ ClimbToSquare.step^[2] (1 * 1) = 2 * 2 ∧ ClimbToSquare.step^[6] (2 * 2) = 5 * 5 ∧ ClimbToSquare.step^[31] (5 * 5) = 20 * 20 ∧ ClimbToSquare.step^[15] (20 * 20) = 24 * 24 ∧ ClimbToSquare.step^[84] (24 * 24) = 70 * 70"
     },
     "statement_sha256": {
       "ClimbToSquare.blockWrapExp_exists": "55261fe7afcb121a050fbb57376b46456d7da7b5afbf3676480a59dae4d6cd7a",
@@ -1578,7 +1711,12 @@
       "ClimbToSquare.all_lt_10000_land": "b34942618f438bee1e09ca63f3d4be7525f4b2ff1185af3ec1158b67b75b23da",
       "ClimbToSquare.slow_start_2602": "5aa402377d041bd194230bc9f0c477bee6604c1c9efd0c2291d91d9f748feff0",
       "ClimbToSquare.slow_start_sq_51": "e4f2f32e5a957f578cce79eac38b1744273e9609c02803c262767a9c7d4ee932",
-      "ClimbToSquare.example_record_sq_18": "57cb73c0be2436b2349e5e3093c030bcb349737f23ceb9831a3cc1d7e4ffbe9c"
+      "ClimbToSquare.example_record_sq_18": "57cb73c0be2436b2349e5e3093c030bcb349737f23ceb9831a3cc1d7e4ffbe9c",
+      "ClimbToSquare.paper_prop1_structure": "5120ec2b95c23979ab38c58524e39d896c474f0d94a0933bcf6aa6f40111c5bb",
+      "ClimbToSquare.paper_prop2_chains_blocks": "c8545ea37c883c92046b10756d3c52b1d5b91506ddfb2fdb56ebfaf42fb98a81",
+      "ClimbToSquare.paper_prop3_exact_families": "0e93bb8a7211724010f03b23775b2ac858cc93943e97fd02a5b5c121d1365a1c",
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": "6f57d8acc983d94af0db1f2031bd5c40cb78e505f9aef783ba6cfd1784ccac5f",
+      "ClimbToSquare.paper_prop5_kernel_verification": "98f86f60e634b5e9d83cc8156e34033eaea85b129bd735683b1536f36b690ce9"
     },
     "binders": {
       "ClimbToSquare.blockWrapExp_exists": 2,
@@ -1610,7 +1748,49 @@
       "ClimbToSquare.all_lt_10000_land": 2,
       "ClimbToSquare.slow_start_2602": 0,
       "ClimbToSquare.slow_start_sq_51": 0,
-      "ClimbToSquare.example_record_sq_18": 0
+      "ClimbToSquare.example_record_sq_18": 0,
+      "ClimbToSquare.paper_prop1_structure": 0,
+      "ClimbToSquare.paper_prop2_chains_blocks": 0,
+      "ClimbToSquare.paper_prop3_exact_families": 0,
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": 0,
+      "ClimbToSquare.paper_prop5_kernel_verification": 0
+    },
+    "witness_coverage": {
+      "ClimbToSquare.blockWrapExp_exists": "inapplicable",
+      "ClimbToSquare.lt_step": "inapplicable",
+      "ClimbToSquare.no_cycles": "required",
+      "ClimbToSquare.isSquare_step_iff": "inapplicable",
+      "ClimbToSquare.step_door": "inapplicable",
+      "ClimbToSquare.toClock_step": "inapplicable",
+      "ClimbToSquare.brocardStep_iterate_eq_step_add_one": "required",
+      "ClimbToSquare.not_isSquare_brocardStep_iterate": "required",
+      "ClimbToSquare.not_isSquare_plusTwoStep": "inapplicable",
+      "ClimbToSquare.conjecture_iff_brocard_hits_sq_add_one": "inapplicable",
+      "ClimbToSquare.twiceStep_eternal_orbit": "required",
+      "ClimbToSquare.twiceStep_eternal_never_square": "required",
+      "ClimbToSquare.step_injective": "inapplicable",
+      "ClimbToSquare.not_mem_range_step_iff": "inapplicable",
+      "ClimbToSquare.card_sourceFinset": "inapplicable",
+      "ClimbToSquare.block_exit_conservation": "inapplicable",
+      "ClimbToSquare.blockFinset_filter_isSquare_step": "inapplicable",
+      "ClimbToSquare.conjecture_iff_every_chain_infinitely_many_squares": "inapplicable",
+      "ClimbToSquare.landing_sq_injective": "required",
+      "ClimbToSquare.one_block_law": "required",
+      "ClimbToSquare.one_block_law_sq": "inapplicable",
+      "ClimbToSquare.family_mersenne": "required",
+      "ClimbToSquare.family_pow2_sub_two": "required",
+      "ClimbToSquare.family_deficit_source": "required",
+      "ClimbToSquare.orbitBlockState_rec": "inapplicable",
+      "ClimbToSquare.no_eventually_periodic_block_pattern": "required",
+      "ClimbToSquare.all_lt_10000_land": "required",
+      "ClimbToSquare.slow_start_2602": "inapplicable",
+      "ClimbToSquare.slow_start_sq_51": "inapplicable",
+      "ClimbToSquare.example_record_sq_18": "inapplicable",
+      "ClimbToSquare.paper_prop1_structure": "inapplicable",
+      "ClimbToSquare.paper_prop2_chains_blocks": "inapplicable",
+      "ClimbToSquare.paper_prop3_exact_families": "inapplicable",
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": "inapplicable",
+      "ClimbToSquare.paper_prop5_kernel_verification": "inapplicable"
     },
     "nonvacuity": {
       "ClimbToSquare.blockWrapExp_exists": "∃ (s : ℕ) (h : ℕ), True",
@@ -1642,55 +1822,24 @@
       "ClimbToSquare.all_lt_10000_land": "∃ (n : ℕ) (_ : n < 10000), True",
       "ClimbToSquare.slow_start_2602": "True",
       "ClimbToSquare.slow_start_sq_51": "True",
-      "ClimbToSquare.example_record_sq_18": "True"
+      "ClimbToSquare.example_record_sq_18": "True",
+      "ClimbToSquare.paper_prop1_structure": "True",
+      "ClimbToSquare.paper_prop2_chains_blocks": "True",
+      "ClimbToSquare.paper_prop3_exact_families": "True",
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": "True",
+      "ClimbToSquare.paper_prop5_kernel_verification": "True"
     },
     "witnesses": {
       "ClimbToSquare.all_lt_10000_land": [
         "ClimbToSquareSanity.all_lt_10000_land_nonvacuous"
       ],
-      "ClimbToSquare.blockFinset_filter_isSquare_step": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
-      "ClimbToSquare.blockWrapExp_exists": [
-        "ClimbToSquareSanity.blockWrapExp_exists_nonvacuous",
-        "ClimbToSquareSanity.orbitBlockState_rec_nonvacuous"
-      ],
-      "ClimbToSquare.block_exit_conservation": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.blockFinset_filter_isSquare_step": [],
+      "ClimbToSquare.blockWrapExp_exists": [],
+      "ClimbToSquare.block_exit_conservation": [],
       "ClimbToSquare.brocardStep_iterate_eq_step_add_one": [
         "ClimbToSquareSanity.brocardStep_iterate_eq_step_add_one_nonvacuous"
       ],
-      "ClimbToSquare.card_sourceFinset": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.card_sourceFinset": [],
       "ClimbToSquare.conjecture_iff_brocard_hits_sq_add_one": [],
       "ClimbToSquare.conjecture_iff_every_chain_infinitely_many_squares": [],
       "ClimbToSquare.example_record_sq_18": [],
@@ -1705,33 +1854,11 @@
         "ClimbToSquareSanity.family_deficit_source_nonvacuous",
         "ClimbToSquareSanity.family_pow2_sub_two_nonvacuous"
       ],
-      "ClimbToSquare.isSquare_step_iff": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.isSquare_step_iff": [],
       "ClimbToSquare.landing_sq_injective": [
         "ClimbToSquareSanity.landing_sq_injective_nonvacuous"
       ],
-      "ClimbToSquare.lt_step": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.lt_step": [],
       "ClimbToSquare.no_cycles": [
         "ClimbToSquareSanity.no_cycles_nonvacuous"
       ],
@@ -1741,76 +1868,23 @@
       "ClimbToSquare.not_isSquare_brocardStep_iterate": [
         "ClimbToSquareSanity.not_isSquare_brocardStep_iterate_nonvacuous"
       ],
-      "ClimbToSquare.not_isSquare_plusTwoStep": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
-      "ClimbToSquare.not_mem_range_step_iff": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.not_isSquare_plusTwoStep": [],
+      "ClimbToSquare.not_mem_range_step_iff": [],
       "ClimbToSquare.one_block_law": [
         "ClimbToSquareSanity.one_block_law_nonvacuous"
       ],
-      "ClimbToSquare.one_block_law_sq": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
-      "ClimbToSquare.orbitBlockState_rec": [
-        "ClimbToSquareSanity.blockWrapExp_exists_nonvacuous",
-        "ClimbToSquareSanity.orbitBlockState_rec_nonvacuous"
-      ],
+      "ClimbToSquare.one_block_law_sq": [],
+      "ClimbToSquare.orbitBlockState_rec": [],
+      "ClimbToSquare.paper_prop1_structure": [],
+      "ClimbToSquare.paper_prop2_chains_blocks": [],
+      "ClimbToSquare.paper_prop3_exact_families": [],
+      "ClimbToSquare.paper_prop5_kernel_verification": [],
+      "ClimbToSquare.paper_thm4_no_periodic_branch_pattern": [],
       "ClimbToSquare.slow_start_2602": [],
       "ClimbToSquare.slow_start_sq_51": [],
-      "ClimbToSquare.step_door": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.step_door": [],
       "ClimbToSquare.step_injective": [],
-      "ClimbToSquare.toClock_step": [
-        "ClimbToSquareSanity.blockFinset_filter_isSquare_step_nonvacuous",
-        "ClimbToSquareSanity.block_exit_conservation_nonvacuous",
-        "ClimbToSquareSanity.card_sourceFinset_nonvacuous",
-        "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
-        "ClimbToSquareSanity.lt_step_nonvacuous",
-        "ClimbToSquareSanity.not_isSquare_plusTwoStep_nonvacuous",
-        "ClimbToSquareSanity.not_mem_range_step_iff_nonvacuous",
-        "ClimbToSquareSanity.one_block_law_sq_nonvacuous",
-        "ClimbToSquareSanity.step_door_nonvacuous",
-        "ClimbToSquareSanity.toClock_step_nonvacuous"
-      ],
+      "ClimbToSquare.toClock_step": [],
       "ClimbToSquare.twiceStep_eternal_never_square": [
         "ClimbToSquareSanity.twiceStep_eternal_never_square_nonvacuous",
         "ClimbToSquareSanity.twiceStep_eternal_orbit_nonvacuous"
@@ -1836,7 +1910,9 @@
       "ClimbToSquare.orbitBlockExp",
       "ClimbToSquare.blockWrapExp",
       "ClimbToSquare.orbitBlockState",
-      "ClimbToSquare.blockJumpState"
+      "ClimbToSquare.blockJumpState",
+      "ClimbToSquare.fromClock",
+      "ClimbToSquare.IsSource"
     ],
     "domain_model_surface": [
       "ClimbToSquare.step",
@@ -1853,9 +1929,21 @@
       "ClimbToSquare.orbitBlockExp",
       "ClimbToSquare.blockWrapExp",
       "ClimbToSquare.orbitBlockState",
-      "ClimbToSquare.blockJumpState"
+      "ClimbToSquare.blockJumpState",
+      "ClimbToSquare.fromClock",
+      "ClimbToSquare.IsSource"
     ],
     "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ClimbToSquare.IsSource",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
       {
         "file": "Challenge",
         "line": null,
@@ -1979,6 +2067,27 @@
       {
         "file": "Challenge",
         "line": null,
+        "kind": "division_operator",
+        "declaration": "ClimbToSquare.fromClock",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ClimbToSquare.fromClock",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
         "kind": "junk_value_api",
         "declaration": "ClimbToSquare.leftover",
         "details": [
@@ -2013,6 +2122,46 @@
         "declaration": "ClimbToSquare.orbitBlockState",
         "details": [
           "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ClimbToSquare.paper_prop1_structure",
+        "details": [
+          "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+        "details": [
+          "Nat.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ClimbToSquare.paper_prop3_exact_families",
+        "details": [
+          "HSub.hSub at Nat"
         ],
         "source": "kernel"
       },
@@ -2121,6 +2270,19 @@
         "constants": [],
         "name": "ClimbToSquareSanity.one_block_law_nonvacuous",
         "statement": "∃ (s : ℕ) (d : ℕ) (_ : d ≤ 2 * s), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ClimbToSquare.IsSource"
+        ],
+        "name": "ClimbToSquareSanity.isSource_affirm",
+        "statement": "ClimbToSquare.IsSource 8"
       },
       {
         "axioms": [],
@@ -2314,16 +2476,6 @@
         "statement": "9 ∉ ClimbToSquare.blockFinset 2"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ClimbToSquare.leftover"
-        ],
-        "name": "ClimbToSquare.leftover.eq_1",
-        "statement": "∀ (n : ℕ), ClimbToSquare.leftover n = n - n.sqrt * n.sqrt"
-      },
-      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -2514,6 +2666,20 @@
         "bad_axioms": [],
         "class": "negative",
         "constants": [
+          "ClimbToSquare.IsSource"
+        ],
+        "name": "ClimbToSquareSanity.isSource_neg",
+        "statement": "¬ClimbToSquare.IsSource 7"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
           "ClimbToSquare.IsSquare"
         ],
         "name": "ClimbToSquareSanity.isSquare_neg",
@@ -2566,6 +2732,26 @@
         "statement": "∃ (_s : ℕ), True"
       },
       {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ClimbToSquare.fromClock"
+        ],
+        "name": "ClimbToSquareSanity.fromClock_neg",
+        "statement": "ClimbToSquare.fromClock (4, 5) ≠ 8"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ClimbToSquare.fromClock"
+        ],
+        "name": "ClimbToSquareSanity.fromClock_affirm",
+        "statement": "ClimbToSquare.fromClock (4, 5) = 7"
+      },
+      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -2586,20 +2772,6 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ClimbToSquare.brocardStep"
-        ],
-        "name": "ClimbToSquareSanity.brocardStep_neg",
-        "statement": "ClimbToSquare.brocardStep 7 ≠ 11"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
         "class": "affirmative",
         "constants": [
           "ClimbToSquare.IsSquare"
@@ -2608,15 +2780,18 @@
         "statement": "∃ (n : ℕ) (_ : ¬ClimbToSquare.IsSquare n) (_t : ℕ), True"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ClimbToSquare.toClock",
-          "ClimbToSquare.leftover"
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
         ],
-        "name": "ClimbToSquare.toClock.eq_1",
-        "statement": "∀ (n : ℕ), ClimbToSquare.toClock n = (ClimbToSquare.leftover n + 1, 2 * n.sqrt + 1)"
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ClimbToSquare.brocardStep"
+        ],
+        "name": "ClimbToSquareSanity.brocardStep_neg",
+        "statement": "ClimbToSquare.brocardStep 7 ≠ 11"
       },
       {
         "axioms": [],
@@ -2749,7 +2924,48 @@
         "name": "ClimbToSquareSanity.isSquare_step_iff_nonvacuous",
         "statement": "∃ (_n : ℕ), True"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ClimbToSquareSanity.blockFinset_affirm",
+        "ClimbToSquareSanity.blockJumpState_affirm",
+        "ClimbToSquareSanity.blockWrapExp_affirm",
+        "ClimbToSquareSanity.brocardStep_affirm",
+        "ClimbToSquareSanity.climbToSquareConjecture_affirm",
+        "ClimbToSquareSanity.clockStep_affirm",
+        "ClimbToSquareSanity.fromClock_affirm",
+        "ClimbToSquareSanity.isSource_affirm",
+        "ClimbToSquareSanity.isSquare_affirm",
+        "ClimbToSquareSanity.leftover_affirm",
+        "ClimbToSquareSanity.orbitBlockExp_affirm",
+        "ClimbToSquareSanity.orbitBlockState_affirm",
+        "ClimbToSquareSanity.plusTwoStep_affirm",
+        "ClimbToSquareSanity.sourceFinset_affirm",
+        "ClimbToSquareSanity.step_affirm",
+        "ClimbToSquareSanity.toClock_affirm",
+        "ClimbToSquareSanity.twiceStep_affirm"
+      ],
+      "negative": [
+        "ClimbToSquareSanity.blockFinset_neg",
+        "ClimbToSquareSanity.blockJumpState_neg",
+        "ClimbToSquareSanity.blockWrapExp_neg",
+        "ClimbToSquareSanity.brocardStep_neg",
+        "ClimbToSquareSanity.climbToSquareConjecture_neg",
+        "ClimbToSquareSanity.clockStep_neg",
+        "ClimbToSquareSanity.door_mutant_rejected",
+        "ClimbToSquareSanity.fromClock_neg",
+        "ClimbToSquareSanity.isSource_neg",
+        "ClimbToSquareSanity.isSquare_neg",
+        "ClimbToSquareSanity.leftover_neg",
+        "ClimbToSquareSanity.orbitBlockExp_neg",
+        "ClimbToSquareSanity.orbitBlockState_neg",
+        "ClimbToSquareSanity.plusTwoStep_neg",
+        "ClimbToSquareSanity.sourceFinset_neg",
+        "ClimbToSquareSanity.step_neg",
+        "ClimbToSquareSanity.toClock_neg",
+        "ClimbToSquareSanity.twiceStep_neg"
+      ]
+    }
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

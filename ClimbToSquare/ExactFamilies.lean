@@ -7,7 +7,8 @@ module
 
 public import ClimbToSquare.InjectivityAndChains
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Exact Infinite Families, One-Block Law, and Block-Jump Propagation for `ClimbToSquare`
