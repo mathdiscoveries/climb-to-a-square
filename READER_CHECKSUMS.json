@@ -12,18 +12,18 @@
     },
     {
       "path": "ClimbToSquare/fidelity.json",
-      "source_sha256": "5eabf7d63e7192c608aa5bf28b8c1340a0d71e98ec3b4b21d16caec712743f55",
-      "source_lines": 673,
-      "reader_sha256": "a71c60a119c833a4d41e5f2d8c8a3bb986e2caffd0973dcafe4a20ce6ac227e5",
+      "source_sha256": "39e77988264ee619d5b427fc024e6ebac77e21699fd415a397587cb83b15fb2b",
+      "source_lines": 684,
+      "reader_sha256": "3f12b825c614309961d1f41c6630aa96ed355cc8128832ac1cbac081a4575a85",
       "reader_lines": 604,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "ClimbToSquare/receipt.json",
-      "source_sha256": "462cdcb2ea65aa8d8fc8ba02d9a759d8a8bd0a88df47087d2a7bc732cae828b9",
-      "source_lines": 3206,
-      "reader_sha256": "4e311231db6b6864b744dc225c930514e44d02762a19c3fe63dd7aeaa696ce4f",
-      "reader_lines": 2977,
+      "source_sha256": "fb65acd264ad5ab2f2a306c114d860fd046574e09c52db50b23856465d6cf9f3",
+      "source_lines": 3203,
+      "reader_sha256": "2982b145871e74cab05c3c27236a0e482af17665362f859dfe2d0260bab06937",
+      "reader_lines": 2976,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {

@@ -118,7 +118,7 @@
 'ClimbToSquare.affineSlope_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClimbToSquare.affine_solution_forces_all_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClimbToSquare.no_periodic_clock_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ClimbToSquare.blockWrapExp_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClimbToSquare.blockWrapExp_exists' depends on axioms: [propext]
 'ClimbToSquare.blockWrapExp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClimbToSquare.orbitBlockState_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClimbToSquare.step_iterate_orbitBlockTime' depends on axioms: [propext, Classical.choice, Quot.sound]

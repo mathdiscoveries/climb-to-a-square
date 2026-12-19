@@ -135,8 +135,10 @@ theorem isSquare_iff_sqrt_mul_sqrt (n : ℕ) :
   · intro h
     exact ⟨Nat.sqrt n, h⟩
 
+-- Same term as Challenge.lean, so the Comparator sees equal values and aux names.
 instance decidableIsSquare : DecidablePred IsSquare :=
-  fun n => decidable_of_iff (Nat.sqrt n * Nat.sqrt n = n) (isSquare_iff_sqrt_mul_sqrt n).symm
+  fun n => decidable_of_iff (Nat.sqrt n * Nat.sqrt n = n)
+    ⟨fun h => ⟨Nat.sqrt n, h⟩, fun ⟨r, hr⟩ => hr ▸ (Nat.sqrt_eq r).symm ▸ rfl⟩
 
 theorem leftover_eq_zero_iff_isSquare (n : ℕ) :
     leftover n = 0 ↔ IsSquare n := by

@@ -701,11 +701,11 @@ theorem no_periodic_clock_pattern {e : ℕ → ℕ} {h m : ℕ → ℕ} {P : ℕ
   have hdom0 := hdom 0
   omega
 
-theorem blockWrapExp_exists (s h : ℕ) : ∃ j : ℕ, s + 1 ≤ max 1 h * 2 ^ j := by
-  refine ⟨s + 1, ?_⟩
-  have hlt : s + 1 < 2 ^ (s + 1) := Nat.lt_two_pow_self
-  have h1 : 1 ≤ max 1 h := le_max_left 1 h
-  nlinarith
+-- Same term as Challenge.lean: `blockWrapExp` unfolds to this proof, so the
+-- Comparator compares its value.
+theorem blockWrapExp_exists (s h : ℕ) : ∃ j : ℕ, s + 1 ≤ max 1 h * 2 ^ j :=
+  ⟨s + 1, Nat.le_trans (Nat.le_of_lt Nat.lt_two_pow_self)
+    (Nat.le_mul_of_pos_left (2 ^ (s + 1)) (Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_max_left 1 h)))⟩
 
 /-- For any `(s, h)`, the unique wrap exponent `j` (satisfying `s + 1 ≤ h * 2^j ≤ 2s + 1` whenever
 `1 ≤ h ≤ 2s + 1`). -/

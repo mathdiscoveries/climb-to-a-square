@@ -3,7 +3,7 @@
   "discipline": "pure-math",
   "target": "ClimbToSquare",
   "spec_module": "Challenge",
-  "sources_sha256": "609dd228116aa9841db8477f438c0899cfd9eaca2f4c25fb28da2c4223135db1",
+  "sources_sha256": "a3dbddecd874e8a1e3fd24bfababc8f7b8607465e767ffea5446071d2fd930a6",
   "verdict": "PASS",
   "blocking_reds": 0,
   "external_hypotheses": [],
