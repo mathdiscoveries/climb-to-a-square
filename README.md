@@ -1,4 +1,4 @@
-# The Climb to a Square: Structural Dynamics, No Periodic Branch Patterns, and Verification Below 100,001^2
+# The Climb to a Square: Structural Dynamics, No Periodic Branch Patterns, and Landing Verification Below 10,000 (Lean 4 Formalization)
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
