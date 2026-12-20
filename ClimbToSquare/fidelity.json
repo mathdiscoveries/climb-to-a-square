@@ -1,7 +1,7 @@
 {
   "target": "ClimbToSquare",
   "spec_module": "Challenge",
-  "sources_sha256": "e4c9628332ca614b363f48079a519dc96e390a77cb599f38bada54a7db73d112",
+  "sources_sha256": "f09a062b2cd0da345c04833e9d74641fa5cb3a0cec33a5beca4fa074f8897283",
   "schema_version": 2,
   "discipline": "pure-math",
   "verdict": "PASS",
@@ -806,5 +806,6 @@
       "The Brocard shift requires a nonsquare successor. The affine exclusion requires matching periodic exponents on the whole tail. The six timed square transitions assert visits only. The induced first-landing map is injective where defined.",
       "The formal census covers n < 10000 with positive time. Conjecture 6 defines only universal landing in Lean. Proposition 7 below 100001² and its empirical measurements are outside Lean. Neither unformalized entry supplies an assumption to the proved results."
     ]
-  }
+  },
+  "shipped_source_files": 10
 }

@@ -3,6 +3,93 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
+      "path": "ClimbToSquare/ExactFamilies.lean",
+      "source_sha256": "e08dfe29c499a95fe50d4f0e64f8ce6d173ea57f9710b2fd1dc6729c774a5c70",
+      "source_lines": 458,
+      "reader_sha256": "e08dfe29c499a95fe50d4f0e64f8ce6d173ea57f9710b2fd1dc6729c774a5c70",
+      "reader_lines": 458,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "644be4718331d6b1312295324f802c54bcb7ea3a3db0cd8939c20a0060d6f617",
+      "dossier_code_sha256": "089033e7dee1899f4fb0c620a9c88d309294be6a75ab505dc65457ee8a1d964d",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "mod_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "mod_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ClimbToSquare/ExamplesAndCensus.lean",
       "source_sha256": "27fb28dfe53603b15b3d78a553b830637b6d4c9c9b0afab8fe71e206157e988a",
       "source_lines": 623,
@@ -507,10 +594,10 @@
     },
     {
       "path": "ClimbToSquare/Sanity.lean",
-      "source_sha256": "85ed9840df777026eeea855c32749b7645998be337b4bdacc87e641adfe3fc6f",
-      "source_lines": 281,
-      "reader_sha256": "85ed9840df777026eeea855c32749b7645998be337b4bdacc87e641adfe3fc6f",
-      "reader_lines": 281,
+      "source_sha256": "2f43dd4bd3113582eca481bec6b3db1f3b25ca3e797ad6398d23e487716cc7cc",
+      "source_lines": 283,
+      "reader_sha256": "2f43dd4bd3113582eca481bec6b3db1f3b25ca3e797ad6398d23e487716cc7cc",
+      "reader_lines": 283,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "16dfdbe105d25eae59a344bc43434692955449d2813f2bb7d4f2a6e97be568ad",
       "dossier_code_sha256": "ddafb6474d9bccb32c373ad744477ef2338e9e3dfc194f2afb371747661ba32b",
@@ -534,15 +621,15 @@
       "path": "ClimbToSquare/fidelity.json",
       "source_sha256": "b4403724b8762c59462d50dc60be683004b5a7fc36790f02dfbd16e182ea2ceb",
       "source_lines": 845,
-      "reader_sha256": "9a3b3ff353e96dc947dbce2d91892a66812aecc18b5df865d26889b4201e69cc",
-      "reader_lines": 810,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "dde85c0b50a3d1375cccae1d2ae7db5f2f7e45826134d7070a4910e633c6d53e",
+      "reader_lines": 811,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ClimbToSquare/receipt.json",
-      "source_sha256": "bc0789eb7d89a5141b093dd62a527de9a07451b0ca8ac81b3064ddc4ad6bf91e",
+      "source_sha256": "cd102d203271c1b46cb1f994732608327eb7be776507d72185a4ba612a8fc803",
       "source_lines": 3219,
-      "reader_sha256": "ea5203a6709d4ed08a9a6884265881d8bc9d9d301fadaaea77754388e97e1ffc",
+      "reader_sha256": "6a45c1420c1addd62b2ac845142addaa3c46451221ca966c296a1394be2f4f6b",
       "reader_lines": 2977,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },

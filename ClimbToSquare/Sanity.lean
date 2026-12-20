@@ -10,16 +10,18 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# Definition Calibration, Hypothesis-Satisfiability Witnesses, and Sanity Suite for `ClimbToSquare`
+# Definition Calibration, Binder Tests, and Sanity Suite for `ClimbToSquare`
 
 Pure-kernel affirmative and negative calibration tests for every definition
 exposed in `Challenge.lean` (`leftover`, `step`, `brocardStep`, `plusTwoStep`,
 `twiceStep`, `IsSquare`, `ClimbToSquareConjecture`, `toClock`, `clockStep`,
 `blockFinset`, `sourceFinset`, `blockWrapExp`, `blockJumpState`,
 `orbitBlockState`, `orbitBlockExp`), plus a negative mutant rejecting a
-perturbed door rule, and exact kernel-bound hypothesis-satisfiability witnesses for all 24
-binder-bearing theorems in `Challenge.lean` (the remaining 11 theorems are
-binder-free at top level).
+perturbed door rule, and 24 kernel-bound binder tests covering all 24
+binder-bearing theorems in `Challenge.lean` (12 hypothesis-satisfiability
+witnesses discharging theorem premises and 12 binder-inhabitation checks for
+unconditional declarations; the remaining 11 theorems are binder-free at top
+level).
 -/
 
 @[expose] public section
@@ -190,7 +192,7 @@ theorem door_mutant_rejected :
   rw [hstep] at h1
   exact isSquare_neg h1
 
--- Kernel-bound hypothesis-satisfiability witnesses for all 24 binder-bearing theorems in Challenge.lean
+-- Kernel-bound binder tests for all 24 binder-bearing theorems in Challenge.lean (12 hypothesis-satisfiability witnesses discharging theorem premises and 12 binder-inhabitation checks for unconditional declarations)
 
 theorem blockWrapExp_exists_nonvacuous : ∃ (_s _h : ℕ), True :=
   ⟨0, 0, trivial⟩

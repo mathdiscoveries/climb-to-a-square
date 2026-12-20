@@ -284,8 +284,10 @@ theorem family_pow2_sub_two (k : ℕ) (hk : 2 ≤ k) :
         omega
 
 /-- **Power-of-2 Deficit Family II:** for every `k ≥ 2`, the chain source `(2^k - k)² - 1`
-wraps on every step with deficit `e_j = 2^(j + 1) - 2`, hitting the door of block `2^k - 2` at
-step `k - 1` and first landing on `(2^k - 1)²` at step `k`. -/
+first lands on `(2^k - 1)²` at step `k`. In the proof of this compared first-landing theorem,
+the intermediate calculation tracks the `k` steps through that first landing: each of those `k`
+steps wraps across blocks with deficit `e_j = 2^(j + 1) - 2` for `0 ≤ j < k`, reaching the door
+of block `2^k - 2` at step `k - 1` and landing on `(2^k - 1)²` at step `k`. -/
 theorem family_deficit_source (k : ℕ) (hk : 2 ≤ k) :
     step^[k] ((2 ^ k - k) * (2 ^ k - k) - 1) = (2 ^ k - 1) * (2 ^ k - 1) ∧
       ∀ i, i < k → ¬ IsSquare (step^[i] ((2 ^ k - k) * (2 ^ k - k) - 1)) := by
