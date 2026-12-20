@@ -18,7 +18,7 @@ exposed in `Challenge.lean` (`leftover`, `step`, `brocardStep`, `plusTwoStep`,
 `blockFinset`, `sourceFinset`, `blockWrapExp`, `blockJumpState`,
 `orbitBlockState`, `orbitBlockExp`), plus a negative mutant rejecting a
 perturbed door rule, and exact kernel-bound hypothesis-satisfiability witnesses for all 24
-binder-bearing theorems in `Challenge.lean` (the remaining 6 theorems are
+binder-bearing theorems in `Challenge.lean` (the remaining 11 theorems are
 binder-free at top level).
 -/
 

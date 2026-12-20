@@ -443,7 +443,8 @@ theorem example_record_sq_18 :
   rw [h18] at hland hnsq
   exact ⟨hland, hnsq⟩
 
-/-- Chain from `0`: successive squares `0² → 1² → 2² → 5² → 20² → 24² → 70²`. -/
+/-- Chain from `0`: timed square visits `0² → 1² → 2² → 5² → 20² → 24² → 70²`
+(six timed endpoint equalities; no earlier-hit exclusion is asserted here). -/
 theorem example_chain_from_zero_squares :
     step^[1] (0 * 0) = 1 * 1 ∧
       step^[2] (1 * 1) = 2 * 2 ∧

@@ -201,8 +201,8 @@ theorem paper_prop3_exact_families :
   ⟨one_block_law, one_block_law_sq_pos, family_mersenne, family_pow2_sub_two,
     family_deficit_source⟩
 
-/-- **Draft 2 Theorem 4 (Non-Existence of Eventually Periodic Branch Patterns and Eternal Affine
-Families):** exact 1-to-1 conjunction of all clauses of Theorem 4. -/
+/-- **Draft 2 Theorem 4 (Non-Existence of Eventually Periodic Branch Patterns and Periodic Eternal
+Affine Laws):** exact 1-to-1 conjunction of all clauses of Theorem 4. -/
 theorem paper_thm4_no_periodic_branch_pattern :
     (∀ n K P : ℕ, 1 ≤ P →
       ¬ (∀ k : ℕ, orbitBlockExp n (K + k + P) = orbitBlockExp n (K + k))) ∧

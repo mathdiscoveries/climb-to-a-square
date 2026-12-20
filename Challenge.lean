@@ -193,8 +193,9 @@ theorem example_record_sq_18 :
       ∀ i, 1 ≤ i → i < 2660 → ¬ IsSquare (step^[i] (18 * 18)) := by sorry
 
 -- Complete 1-to-1 proposition/theorem bundles covering all numbered clauses of Propositions 1–3,
--- Theorem 4 (including the general periodic clock recurrence and eternal affine exclusion),
--- and Proposition 5 (including all worked climbs, doors, Brocard trace, and timed square chain).
+-- Theorem 4 (including the general periodic clock recurrence and rational affine exclusion
+-- along eventually periodic block-crossing patterns), and Proposition 5 (including all worked
+-- climbs, doors, Brocard trace, and timed square visits).
 theorem paper_prop1_structure :
     (∀ n : ℕ, n < step n) ∧
     (∀ n t : ℕ, 0 < t → step^[t] n ≠ n) ∧

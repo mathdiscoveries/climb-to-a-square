@@ -670,7 +670,7 @@ theorem affine_solution_forces_all_ones {e : ℕ → ℕ} {P : ℕ}
     have hq_le : q ≤ P₀ := Nat.le_of_dvd (by omega) hq_dvd3
     omega
 
-/-! ## Section 4: No Periodic Block Pattern and No Eternal Affine Family -/
+/-! ## Section 4: No Periodic Block Pattern and No Periodic Eternal Affine Law -/
 
 /-- **No Periodic Clock-Jump Pattern (all lengths `P ≥ 1`):** there is NO valid clock-jump orbit
 `(h_k, m_k)` (`1 ≤ h_k ≤ m_k`, `m_{k+1} = m_k + 2`, `h_{k+1} = 2^{e_k} h_k - m_k`) with a

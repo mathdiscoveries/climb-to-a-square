@@ -3,6 +3,339 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
+      "path": "ClimbToSquare/ExamplesAndCensus.lean",
+      "source_sha256": "27fb28dfe53603b15b3d78a553b830637b6d4c9c9b0afab8fe71e206157e988a",
+      "source_lines": 623,
+      "reader_sha256": "27fb28dfe53603b15b3d78a553b830637b6d4c9c9b0afab8fe71e206157e988a",
+      "reader_lines": 623,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f8f685ab3cf2a1a30a8b6e30e5544b11f8e2f2038ea1786158b9604de8409c69",
+      "dossier_code_sha256": "1eebe079cef5228b8a60375d0cd76e08fd1e46809fe1b461d6f208ebe6a9dbed",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "mod_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "mod_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          506,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ClimbToSquare/NoEternalAffine.lean",
+      "source_sha256": "1fb812146025e032cceb920fe8bc6939b179e6032029aeb4e091a3f4335f845f",
+      "source_lines": 855,
+      "reader_sha256": "1fb812146025e032cceb920fe8bc6939b179e6032029aeb4e091a3f4335f845f",
+      "reader_lines": 855,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "993959775691615cadb540ca4afcce3311fb516b70a547b743889910c834c046",
+      "dossier_code_sha256": "ee5df75cec1fd5924706c3784e39f2cbff66b91e820925998010b4822238f2a0",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "mod_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          589,
+          false,
+          "mod_doc"
+        ],
+        [
+          589,
+          false,
+          "decl_doc"
+        ],
+        [
+          617,
+          false,
+          "decl_doc"
+        ],
+        [
+          637,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ],
+        [
+          642,
+          false,
+          "decl_doc"
+        ],
+        [
+          645,
+          false,
+          "decl_doc"
+        ],
+        [
+          710,
+          false,
+          "decl_doc"
+        ],
+        [
+          730,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ClimbToSquare/PaperDraft2.lean",
+      "source_sha256": "5b13872378e362408d2b07d0ead6aa4f9a9396803179cfe55391639265169c87",
+      "source_lines": 254,
+      "reader_sha256": "5b13872378e362408d2b07d0ead6aa4f9a9396803179cfe55391639265169c87",
+      "reader_lines": 254,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e3887ad36b2c81bcc2be27e75e45837e311325703d3c8d280430e73bc62361f4",
+      "dossier_code_sha256": "9bbf11367b9cd1abb2107bb287d895440fd8877d2404ef04b0a607611339d1a0",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ClimbToSquare/Sanity.lean",
+      "source_sha256": "85ed9840df777026eeea855c32749b7645998be337b4bdacc87e641adfe3fc6f",
+      "source_lines": 281,
+      "reader_sha256": "85ed9840df777026eeea855c32749b7645998be337b4bdacc87e641adfe3fc6f",
+      "reader_lines": 281,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "16dfdbe105d25eae59a344bc43434692955449d2813f2bb7d4f2a6e97be568ad",
+      "dossier_code_sha256": "ddafb6474d9bccb32c373ad744477ef2338e9e3dfc194f2afb371747661ba32b",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "ClimbToSquare/fidelity-packet-record.json",
       "source_sha256": "e13a1ce59d5489e8cda43d8f2fde75c77b057c2b53483defadd07b28c3f08325",
       "source_lines": 317,
@@ -12,18 +345,18 @@
     },
     {
       "path": "ClimbToSquare/fidelity.json",
-      "source_sha256": "39e77988264ee619d5b427fc024e6ebac77e21699fd415a397587cb83b15fb2b",
-      "source_lines": 684,
-      "reader_sha256": "3f12b825c614309961d1f41c6630aa96ed355cc8128832ac1cbac081a4575a85",
-      "reader_lines": 604,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "source_sha256": "5cbafc7cba9d295e5ed5c3e8f75fbc8afa5a64eeb5889d2ac2c6c8cc02b95d71",
+      "source_lines": 822,
+      "reader_sha256": "b3902ba7ebc4226ba8409e0ab0c2c5b5a9c4c4d67db34d603d9b6218339c0d38",
+      "reader_lines": 788,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "ClimbToSquare/receipt.json",
-      "source_sha256": "fb65acd264ad5ab2f2a306c114d860fd046574e09c52db50b23856465d6cf9f3",
-      "source_lines": 3203,
-      "reader_sha256": "2982b145871e74cab05c3c27236a0e482af17665362f859dfe2d0260bab06937",
-      "reader_lines": 2976,
+      "source_sha256": "061902cb5867b247b0f51c2a91dcca816f163b8864cdef84502a7f3b565e8b61",
+      "source_lines": 3222,
+      "reader_sha256": "bf45b6860b0d6b2600ab796d98948826024522efd693671130e479df44ea5daf",
+      "reader_lines": 2977,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
@@ -36,9 +369,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "5c743d7a5573b66cdf708395a337a9b600722f6d2f22a98e7c9304414df4f679",
-      "source_lines": 202,
-      "reader_sha256": "28e138075eb257ee72d545bfd92d3978e95f09edc7e5ca442f9d568b5b99b2e9",
+      "source_sha256": "8602e7b72cab5112e2493d482f2e699ae96edadca74cf04253b83979074ee160",
+      "source_lines": 203,
+      "reader_sha256": "19f7bd617ce06230815b8239f913fd2a08957efbb40d5eb2b7e7bd369ea177ba",
       "reader_lines": 200,
       "summary": "standalone reader metadata export"
     },
