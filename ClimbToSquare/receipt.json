@@ -493,14 +493,14 @@
       {
         "claim_id": "conj_landing",
         "fidelity": "unformalized",
-        "outside_lean_class": null,
-        "outside_lean_barrier": "Conjecture 6 is open. A finite census cannot provide the universal time witness for arbitrary n. The statistical tail and omitted-root density assertions also lack proofs and are outside the Lean proposition."
+        "outside_lean_class": "registered_open_problem",
+        "outside_lean_barrier": "Conjecture 6 is open. Excluding periodic tails leaves arbitrary nonperiodic square-avoiding trajectories to rule out. A bounded census supplies no proof for all starts and no asymptotic survival or omitted-root density theorem. Only universal landing is defined, and its equivalences prove neither side."
       },
       {
         "claim_id": "prop_extended_census",
         "fidelity": "unformalized",
-        "outside_lean_class": null,
-        "outside_lean_barrier": "Proposition 7 relies on external Python and C runs. No kernel certificate for all 10,000,200,001 inputs or the 100,000-start tail statistics is supplied. The Lean census ends at n < 10,000."
+        "outside_lean_class": "external_compute_scale",
+        "outside_lean_barrier": "The proved block reduction at S=100000 would still require positive hits for 100001 distinct chains. Their distinct target roots exceed S, forcing at least 100001·100002/2 = 5000150001 crossings in a direct block replay. The package certifies S=99. It supplies no kernel certificates for the extended paths or for the empirical distribution from 100000 square starts. External Python and C outputs cannot discharge these goals by themselves. This is a scale and evidence barrier, not logical impossibility."
       }
     ]
   },
@@ -508,13 +508,13 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ClimbToSquare/Sanity.lean",
   "source_files": 10,
-  "sources_sha256": "30d166e50fc6c93ac95dd31cc1a49d2e9a24c69f95afe70210e09751a3c706d6",
+  "sources_sha256": "e4c9628332ca614b363f48079a519dc96e390a77cb599f38bada54a7db73d112",
   "per_file_sha256": {
     "ClimbToSquare.lean": "dcd3f8315237fc95cd1148973a9312f05060deb84f0cea52a76fb7835b18adef",
     "ClimbToSquare/Defs.lean": "723432b00b169d79ef1d6e796dc13f64b3db87d3a1a72439c89e137d0e221e94",
     "ClimbToSquare/ExactFamilies.lean": "644be4718331d6b1312295324f802c54bcb7ea3a3db0cd8939c20a0060d6f617",
     "ClimbToSquare/ExamplesAndCensus.lean": "27fb28dfe53603b15b3d78a553b830637b6d4c9c9b0afab8fe71e206157e988a",
-    "ClimbToSquare/InjectivityAndChains.lean": "0e3875e4d2b69dadcb7f929f245ed741caa5053c0b30b926bcfe73615a02085f",
+    "ClimbToSquare/InjectivityAndChains.lean": "7f75c6b3bf23b858fbcd6aea9f47839aaadd5aaf609b6ba438e3dca8c088a7e4",
     "ClimbToSquare/NoEternalAffine.lean": "1fb812146025e032cceb920fe8bc6939b179e6032029aeb4e091a3f4335f845f",
     "ClimbToSquare/PaperDraft2.lean": "5b13872378e362408d2b07d0ead6aa4f9a9396803179cfe55391639265169c87",
     "ClimbToSquare/Sanity.lean": "85ed9840df777026eeea855c32749b7645998be337b4bdacc87e641adfe3fc6f",
@@ -527,7 +527,7 @@
     "ClimbToSquare/Defs.lean": "723432b00b169d79ef1d6e796dc13f64b3db87d3a1a72439c89e137d0e221e94",
     "ClimbToSquare/ExactFamilies.lean": "644be4718331d6b1312295324f802c54bcb7ea3a3db0cd8939c20a0060d6f617",
     "ClimbToSquare/ExamplesAndCensus.lean": "27fb28dfe53603b15b3d78a553b830637b6d4c9c9b0afab8fe71e206157e988a",
-    "ClimbToSquare/InjectivityAndChains.lean": "0e3875e4d2b69dadcb7f929f245ed741caa5053c0b30b926bcfe73615a02085f",
+    "ClimbToSquare/InjectivityAndChains.lean": "7f75c6b3bf23b858fbcd6aea9f47839aaadd5aaf609b6ba438e3dca8c088a7e4",
     "ClimbToSquare/NoEternalAffine.lean": "1fb812146025e032cceb920fe8bc6939b179e6032029aeb4e091a3f4335f845f",
     "ClimbToSquare/PaperDraft2.lean": "5b13872378e362408d2b07d0ead6aa4f9a9396803179cfe55391639265169c87",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",

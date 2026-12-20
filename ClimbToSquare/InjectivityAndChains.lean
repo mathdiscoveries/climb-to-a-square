@@ -27,7 +27,8 @@ Formalizes the structural theorems of Propositions 1(4) and 2 of the companion p
      chains born at `r² - 1` for `1 ≤ r ≤ s + 1`.
    - Every chain enters block `s` at a unique even leftover `s² + 2k` (`0 ≤ k ≤ s`).
    - Exactly 1 chain leaves block `s` onto the square `(s + 1)²` through the door `s² + s`,
-     while the remaining `s` chains enter block `s + 1` at the `s` nonzero even leftovers.
+     while the remaining `s` chains enter block `s + 1` at the `s` even leftovers `2, 4, ..., 2s`
+     (leaving even leftover `2s + 2`, i.e., `(s + 2)² - 1`, for the newborn chain).
    - Injectivity of the square-to-next-square landing map `N`.
 4. **Brocard's `+0` walk (`brocardStep`), the `+2` rule (`plusTwoStep`), and shift conjugacy:**
    - Brocard's walk from any non-square never hits a square (OEIS A094761: eventually constant
@@ -543,9 +544,10 @@ theorem card_landers_in_block (s : ℕ) :
   rw [blockFinset_filter_isSquare_step, Finset.card_singleton]
 
 /-- **Exact Block Exit Split:** the `s + 1` elements of block `s` that advance to block `s + 1`
-are `s² + s + k` (`0 ≤ k ≤ s`); the `k = 0` door lands on `(s + 1)²` while the remaining `s`
-elements (`1 ≤ k ≤ s`) map bijectively onto the `s` nonzero even-leftover entries of block
-`s + 1` (leaving `(s + 2)² - 1` as the single newly born chain in block `s + 1`). -/
+are `s² + s + k` (`0 ≤ k ≤ s`); the `k = 0` door lands on `(s + 1)²` (excess `0`) while the
+remaining `s` elements (`1 ≤ k ≤ s`) map bijectively onto the `s` even excesses `2` through `2s`
+of block `s + 1` (leaving even excess `2s + 2`, i.e., `(s + 2)² - 1`, for the single newly born
+chain in block `s + 1`). -/
 theorem block_exit_conservation (s : ℕ) :
     ((blockFinset s).filter (fun n => Nat.sqrt (step n) = s + 1)).image step =
       (Finset.range (s + 1)).image (fun k => (s + 1) * (s + 1) + 2 * k) := by

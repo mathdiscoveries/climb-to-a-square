@@ -155,6 +155,193 @@
       ]
     },
     {
+      "path": "ClimbToSquare/InjectivityAndChains.lean",
+      "source_sha256": "7f75c6b3bf23b858fbcd6aea9f47839aaadd5aaf609b6ba438e3dca8c088a7e4",
+      "source_lines": 784,
+      "reader_sha256": "7f75c6b3bf23b858fbcd6aea9f47839aaadd5aaf609b6ba438e3dca8c088a7e4",
+      "reader_lines": 784,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "0e3875e4d2b69dadcb7f929f245ed741caa5053c0b30b926bcfe73615a02085f",
+      "dossier_code_sha256": "83c3763268e624cf11e91c8837f2169c2347d02e556e98b953978dfd3ec1beae",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "mod_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "mod_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          420,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          455,
+          false,
+          "decl_doc"
+        ],
+        [
+          478,
+          false,
+          "mod_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          519,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          576,
+          false,
+          "decl_doc"
+        ],
+        [
+          589,
+          false,
+          "decl_doc"
+        ],
+        [
+          608,
+          false,
+          "mod_doc"
+        ],
+        [
+          608,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ClimbToSquare/NoEternalAffine.lean",
       "source_sha256": "1fb812146025e032cceb920fe8bc6939b179e6032029aeb4e091a3f4335f845f",
       "source_lines": 855,
@@ -337,41 +524,41 @@
     },
     {
       "path": "ClimbToSquare/fidelity-packet-record.json",
-      "source_sha256": "e13a1ce59d5489e8cda43d8f2fde75c77b057c2b53483defadd07b28c3f08325",
+      "source_sha256": "fa552df2ca6e54c85a955449fe889e7f82a80cd029903565b88f2b2a7b7f74d1",
       "source_lines": 317,
-      "reader_sha256": "cb899ce58c004417755fb474cf4ed9b8bac5d79faa02293743998204f57ea76b",
+      "reader_sha256": "8d201f2cfdd4b22453fd130dab197f4ea9378b79028a652d4a1ada6e0d6030d9",
       "reader_lines": 312,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ClimbToSquare/fidelity.json",
-      "source_sha256": "5cbafc7cba9d295e5ed5c3e8f75fbc8afa5a64eeb5889d2ac2c6c8cc02b95d71",
-      "source_lines": 822,
-      "reader_sha256": "b3902ba7ebc4226ba8409e0ab0c2c5b5a9c4c4d67db34d603d9b6218339c0d38",
-      "reader_lines": 788,
+      "source_sha256": "b4403724b8762c59462d50dc60be683004b5a7fc36790f02dfbd16e182ea2ceb",
+      "source_lines": 845,
+      "reader_sha256": "9a3b3ff353e96dc947dbce2d91892a66812aecc18b5df865d26889b4201e69cc",
+      "reader_lines": 810,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ClimbToSquare/receipt.json",
-      "source_sha256": "061902cb5867b247b0f51c2a91dcca816f163b8864cdef84502a7f3b565e8b61",
-      "source_lines": 3222,
-      "reader_sha256": "bf45b6860b0d6b2600ab796d98948826024522efd693671130e479df44ea5daf",
+      "source_sha256": "bc0789eb7d89a5141b093dd62a527de9a07451b0ca8ac81b3064ddc4ad6bf91e",
+      "source_lines": 3219,
+      "reader_sha256": "ea5203a6709d4ed08a9a6884265881d8bc9d9d301fadaaea77754388e97e1ffc",
       "reader_lines": 2977,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "68e1545b545250a6f7390cb4b398ecbff3f775f1a13c8c94afa34b2a868b92f4",
+      "source_sha256": "d71ee894c7ce54629c6f285c4808d9887daab326df3154695fe5397924923cbb",
       "source_lines": 32,
-      "reader_sha256": "d600970e7dab7c80e5d9a7290725432f9f4291622f3312e2a1ca619b03eb4b8a",
+      "reader_sha256": "5b579705f4539e0185b505ad2abe2334eec785b8671fde175cdd4518d425e9af",
       "reader_lines": 34,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "8602e7b72cab5112e2493d482f2e699ae96edadca74cf04253b83979074ee160",
+      "source_sha256": "e4aa6244955d9b7763e7f299701e2317f4db573f90c8b527d9bb514794280a24",
       "source_lines": 203,
-      "reader_sha256": "19f7bd617ce06230815b8239f913fd2a08957efbb40d5eb2b7e7bd369ea177ba",
+      "reader_sha256": "9bcdc5ee85bfd29da7e5ba4e16b64d5a1ec8bdb8589324b05403e108a08a3253",
       "reader_lines": 200,
       "summary": "standalone reader metadata export"
     },
