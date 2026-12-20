@@ -67,7 +67,7 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Fixed-modulus doubling contrast (abstract and arXiv metadata read; full text not read); Proposition 1(3) raises its odd modulus by 2 at each wrap."
-  - title: "OEIS A156344: Number of steps to reach a square starting from n under x -> x*ceiling(sqrt(x))/floor(sqrt(x))"
+  - title: "OEIS A156344: Number of steps to reach a square starting from n and iterating the map: x -> x*ceiling(sqrt(x))/floor(sqrt(x)) or zero if no square is reached"
     authors:
       - "Benoit Cloitre"
     id: "https://oeis.org/A156344"
@@ -75,7 +75,7 @@ sources:
     location: "https://oeis.org/A156344"
     relationship: background
     author_endorsement: n/a
-    note: "Nearest printed 'every start reaches a square' conjecture, for a different integer map."
+    note: "Nearest printed 'every positive integer start reaches an integer square' conjecture, for a different rational-valued map x -> x*ceiling(sqrt(x))/floor(sqrt(x)) using ordinary rational division from positive integer starts n (intermediate iterates can be non-integer rationals, e.g., 5 -> 15/2 -> 45/4 -> 15 -> 20 -> 25)."
   - title: "The 3x+1 problem: An annotated bibliography (1963-1999)"
     authors:
       - "Jeffrey C. Lagarias"
