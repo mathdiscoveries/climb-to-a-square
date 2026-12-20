@@ -613,9 +613,9 @@
       "path": "ClimbToSquare/fidelity-packet-record.json",
       "source_sha256": "fa552df2ca6e54c85a955449fe889e7f82a80cd029903565b88f2b2a7b7f74d1",
       "source_lines": 317,
-      "reader_sha256": "8d201f2cfdd4b22453fd130dab197f4ea9378b79028a652d4a1ada6e0d6030d9",
+      "reader_sha256": "6f2a5416cd8f56d309939a4a32d662e019b2d9c443df7190d930d5b32ce1991c",
       "reader_lines": 312,
-      "summary": "standalone reader metadata export"
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ClimbToSquare/fidelity.json",
