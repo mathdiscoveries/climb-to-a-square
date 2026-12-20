@@ -494,13 +494,13 @@
         "claim_id": "conj_landing",
         "fidelity": "unformalized",
         "outside_lean_class": "registered_open_problem",
-        "outside_lean_barrier": "Conjecture 6 is open. Excluding periodic tails leaves arbitrary nonperiodic square-avoiding trajectories to rule out. A bounded census supplies no proof for all starts and no asymptotic survival or omitted-root density theorem. Only universal landing is defined, and its equivalences prove neither side."
+        "outside_lean_barrier": "The equivalences leave universal landing open. Excluding periodic patterns still allows a hypothetical nonlanding orbit with aperiodic crossings. The survival and omitted-root limits have no formal statements or asymptotic estimates here."
       },
       {
         "claim_id": "prop_extended_census",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The proved block reduction at S=100000 would still require positive hits for 100001 distinct chains. Their distinct target roots exceed S, forcing at least 100001·100002/2 = 5000150001 crossings in a direct block replay. The package certifies S=99. It supplies no kernel certificates for the extended paths or for the empirical distribution from 100000 square starts. External Python and C outputs cannot discharge these goals by themselves. This is a scale and evidence barrier, not logical impossibility."
+        "outside_lean_barrier": "The finite Lean theorem stops at n < 10,000. Extending it to 10,000,200,001 starts requires additional coverage and checked landing evidence. The external runs and survival counts for 100,000 square starts have no kernel-checked certificate here."
       }
     ]
   },

@@ -117,7 +117,7 @@
       "lean_theorem": "ClimbToSquare.twiceStep_eternal_orbit",
       "lean_statement_sha256": "b2133b1f7110456479f6f763250283ba2a2ab6204035d2c3fd18d2d2dffb2750",
       "witness_coverage": "required",
-      "nonvacuous_witness": "ClimbToSquareSanity.twiceStep_eternal_never_square_nonvacuous"
+      "nonvacuous_witness": "ClimbToSquareSanity.twiceStep_eternal_orbit_nonvacuous"
     },
     {
       "claim_id": "prop1_twice_never_square",
@@ -249,7 +249,7 @@
       "lean_theorem": "ClimbToSquare.family_pow2_sub_two",
       "lean_statement_sha256": "a26be06216eb9e4dff9a284ac475666fa5e7893e44761ea75a2e43ccc4cc299f",
       "witness_coverage": "required",
-      "nonvacuous_witness": "ClimbToSquareSanity.family_deficit_source_nonvacuous"
+      "nonvacuous_witness": "ClimbToSquareSanity.family_pow2_sub_two_nonvacuous"
     },
     {
       "claim_id": "prop3_family_deficit_source",
@@ -341,7 +341,7 @@
     },
     {
       "claim_id": "bundle_prop2_chains_blocks",
-      "informal_statement": "Complete 1-to-1 conjunction of all clauses of Proposition 2 — injectivity of T, exact non-images r^2 - 1 (r >= 1), unique chain-source/age decomposition for every natural number n, exact identification of the chains meeting block B_s with sourceFinset(s) of cardinality s + 1, unique even-excess entry per chain in block B_s, every element of B_s reached from an even-excess entry, distinctness of chains across distinct even-excess entries, one-block step increment of floor(sqrt(T(n))), block-exit conservation onto even-excess entries of B_{s+1}, unique landing door s^2 + s in B_s, unique one-block landing index (2k + 1) * 2^j = s + 1, equivalence of Conjecture 6 with every chain visiting infinitely many squares, and injectivity of the induced first-landing square map.",
+      "informal_statement": "Complete 1-to-1 conjunction of all clauses of Proposition 2 — injectivity of T, exact non-images r^2 - 1 (r >= 1), unique chain-source/age decomposition for every natural number n, exact identification of the chains meeting block B_s with sourceFinset(s) of cardinality s + 1, unique even-excess entry per chain in block B_s, every element of B_s reached from an even-excess entry, distinctness of chains across distinct even-excess entries, at-most-one-block step increment of floor(sqrt(T(n))), block-exit conservation onto the first s + 1 even-excess entries (s + 1)^2 + 2k (0 <= k <= s) of B_{s+1}, unique landing door s^2 + s in B_s, unique one-block landing index (2k + 1) * 2^j = s + 1, equivalence of Conjecture 6 with every chain visiting infinitely many squares, and injectivity of the induced first-landing square map.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
@@ -374,7 +374,7 @@
     },
     {
       "claim_id": "bundle_prop5_kernel_verification",
-      "informal_statement": "Complete 1-to-1 conjunction of all clauses of Proposition 5 — pure-kernel landing for all n < 10,000 (and n <= 3,000), exact slow-start witnesses 2,602 -> 39,252^2 (78,220 steps), 51^2 -> 39,252^2 (78,221 steps), and 18^2 -> 1,362^2 (2,660 steps), plus all worked climbs from 2, 3, 5, 7, 15, clock trace from 7, doors [2, 6, 12, 20, 30, 42, 56], Brocard's first 20 steps and non-landing from 7, and the six timed square landings 0^2 -> 1^2 -> 2^2 -> 5^2 -> 20^2 -> 24^2 -> 70^2.",
+      "informal_statement": "Complete 1-to-1 conjunction of all clauses of Proposition 5 — pure-kernel landing for all n < 10,000 (and n <= 3,000), exact slow-start witnesses 2,602 -> 39,252^2 (78,220 steps), 51^2 -> 39,252^2 (78,221 steps), and 18^2 -> 1,362^2 (2,660 steps), plus all worked climbs from 2, 3, 5, 7, 15, clock trace from 7, doors [2, 6, 12, 20, 30, 42, 56], Brocard's first 20 steps and non-landing from 7, and the six timed square visits 0^2 -> 1^2 -> 2^2 -> 5^2 -> 20^2 -> 24^2 -> 70^2.",
       "fidelity": "exact",
       "counts_as_lean": true,
       "is_main": true,
@@ -405,7 +405,7 @@
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null,
       "outside_lean_class": "registered_open_problem",
-      "outside_lean_barrier": "Conjecture 6 is open. Excluding periodic tails leaves arbitrary nonperiodic square-avoiding trajectories to rule out. A bounded census supplies no proof for all starts and no asymptotic survival or omitted-root density theorem. Only universal landing is defined, and its equivalences prove neither side."
+      "outside_lean_barrier": "The equivalences leave universal landing open. Excluding periodic patterns still allows a hypothetical nonlanding orbit with aperiodic crossings. The survival and omitted-root limits have no formal statements or asymptotic estimates here."
     },
     {
       "claim_id": "prop_extended_census",
@@ -418,7 +418,7 @@
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The proved block reduction at S=100000 would still require positive hits for 100001 distinct chains. Their distinct target roots exceed S, forcing at least 100001·100002/2 = 5000150001 crossings in a direct block replay. The package certifies S=99. It supplies no kernel certificates for the extended paths or for the empirical distribution from 100000 square starts. External Python and C outputs cannot discharge these goals by themselves. This is a scale and evidence barrier, not logical impossibility."
+      "outside_lean_barrier": "The finite Lean theorem stops at n < 10,000. Extending it to 10,000,200,001 starts requires additional coverage and checked landing evidence. The external runs and survival counts for 100,000 square starts have no kernel-checked certificate here."
     }
   ],
   "footgun_signoffs": [
@@ -426,386 +426,385 @@
       "declaration": "ClimbToSquare.IsSource",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The existential requires r ≥ 1, hence r² ≥ 1. The endpoint r=1 produces the genuine source zero."
+      "justification": "The existential requires r ≥ 1, hence r² ≥ 1. The endpoint r = 1 yields exactly zero."
     },
     {
       "declaration": "ClimbToSquare.IsSquare",
       "kind": "shadows_library_name",
       "disposition": "benign",
-      "justification": "The fully qualified predicate asks for a natural root r with r·r=n. Reversing the equality gives the ordinary multiplicative square predicate on ℕ, including zero."
+      "justification": "The local predicate quantifies a natural root with r*r = n. Symmetry gives the usual n = r*r, including zero. The equivalence is also checked by isSquare_iff_sqrt_mul_sqrt."
     },
     {
       "declaration": "ClimbToSquare.blockJumpState",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "For positive h the least-exponent inequality gives 2^(j+1)h ≥ 2s+2, so subtracting 2s+1 leaves at least one. At zero it saturates to zero. Initialization and induction exclude that case on orbits."
+      "justification": "For a valid hand, blockWrapExp_spec gives h·2^j ≥ s+1. Doubling exceeds 2s+1, so the result is positive. A zero hand truncates to zero but orbitBlockState_valid excludes that input."
     },
     {
       "declaration": "ClimbToSquare.blockWrapExp",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Nat.find has an explicit existence proof with j=s+1 since max(1,h) ≥ 1 and 2^(s+1)>s+1. It selects the minimum, including j=0 when the bound already holds."
+      "justification": "Nat.find selects the least j for the displayed inequality. blockWrapExp_exists provides s+1 as a witness even for h = 0 because max 1 h ≥ 1. Positive hands retain their value."
     },
     {
       "declaration": "ClimbToSquare.block_exit_conservation",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Nat.sqrt(T(n))=s+1 selects exactly (s+1)² ≤ T(n) < (s+2)² by the integer root inequalities, including the lower endpoint."
+      "justification": "The floor root of T(n) equals s+1 exactly on [(s+1)²,(s+2)²), by sqrt_eq_iff. The test includes the landing square and excludes the next boundary."
     },
     {
       "declaration": "ClimbToSquare.brocardStep",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Nat.sqrt exists on every input to W. At zero it returns zero and W(0)=0 as required for a square."
+      "justification": "Nat.sqrt chooses the lower square at every n, including zero. The excess vanishes on every square as required by brocardStep_sq."
     },
     {
       "declaration": "ClimbToSquare.brocardStep",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "With s² ≤ n the excess is exact. It vanishes exactly at the square starts fixed by W."
+      "justification": "With s = Nat.sqrt n, sqrt_eq_iff gives s² ≤ n. Thus the added distance is exact and W(n) ≥ n."
     },
     {
       "declaration": "ClimbToSquare.clockStep",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "Only the failure of 2h ≤ m selects subtraction. There 2h−m ≥ 1 even without clock validity. Equality uses the doubling branch."
+      "justification": "The subtraction occurs only after 2h ≤ m fails. Then 2h > m and the wrapped hand is positive. Equality takes the doubling branch."
     },
     {
       "declaration": "ClimbToSquare.conjecture_iff_every_chain_infinitely_many_squares",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "All source orbits in the equivalence have r ≥ 1. Thus r²−1 is exact, and the quantified family includes the chain from zero exactly at r=1."
+      "justification": "The quantified root satisfies r ≥ 1, so the start r²−1 is exact. r = 1 tests the chain of zero at arbitrarily late times."
     },
     {
       "declaration": "ClimbToSquare.decidableIsSquare",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "The root test is total. A successful equality supplies the floor root itself, and Nat.sqrt(r²)=r yields the reverse implication for every natural r."
+      "justification": "The candidate root is total on naturals. Nat.sqrt_eq recovers every natural r from r*r, and a successful equality supplies its own square witness."
     },
     {
       "declaration": "ClimbToSquare.family_deficit_source",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "At k=2, 2^k−k=2. Each increment adds 2^k−1, hence the root stays at least two. Its square minus one and the target root 2^k−1 are exact."
+      "justification": "For k ≥ 2, 2^k > k gives a positive root 2^k−k. Its square admits subtraction of one, and 2^k−1 is positive as well. No start is produced by clipping."
     },
     {
       "declaration": "ClimbToSquare.family_mersenne",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "Since k ≥ 1, 2^k ≥ 2. Subtracting one in the starting root preserves a positive natural throughout the trajectory formula."
+      "justification": "The premise k ≥ 1 gives 2^k ≥ 2. The starting root 2^k−1 is at least one, also in every excluded intermediate iterate."
     },
     {
       "declaration": "ClimbToSquare.family_pow2_sub_two",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The stated k ≥ 2 gives 2^k ≥ 4, so the starting root 2^k−2 is at least two with no saturation."
+      "justification": "For k ≥ 2 the power is at least four. The repeated starting root 2^k−2 is at least two."
     },
     {
       "declaration": "ClimbToSquare.fromClock",
       "kind": "division_operator",
       "disposition": "benign",
-      "justification": "The divisor is the constant 2. On odd m=2s+1 the natural quotient of m−1 is exactly s. Even moduli round down and have no inverse guarantee."
+      "justification": "Natural division by the constant 2 is total. On Odd m, m = 2s+1 gives exact quotient s. Even moduli round down outside the inverse theorem."
     },
     {
       "declaration": "ClimbToSquare.fromClock",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "On 1 ≤ h ≤ m both decrements are exact. Zero coordinates saturate outside this range. The round trip from a pair explicitly assumes validity."
+      "justification": "Both m−1 and h−1 are exact under 1 ≤ h ≤ m. Zero components can clip on arbitrary pairs. toClock_valid and toClock_fromClock restrict inversion to valid readings."
     },
     {
       "declaration": "ClimbToSquare.leftover",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "The integer square root selects the unique s with s² ≤ n < (s+1)² on all naturals. Nonsquares have a defined floor root too."
+      "justification": "sqrt_eq_iff identifies the unique s with s² ≤ n < (s+1)², also s = 0 at n = 0."
     },
     {
       "declaration": "ClimbToSquare.leftover",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The lower root bound prevents underflow. The upper bound gives n−s² ≤ 2s, including d=0 at the left endpoint."
+      "justification": "The lower bound s² ≤ n prevents clipping. sq_add_leftover reconstructs n and leftover_le_two_mul_sqrt bounds the excess."
     },
     {
       "declaration": "ClimbToSquare.not_mem_range_step_iff",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The omitted-value witness has positive root. Hence r²−1 really is the predecessor of a square and r=0 supplies no spurious witness."
+      "justification": "The witness must satisfy r ≥ 1, so r²−1 describes an actual predecessor of a positive square, including 0 for r = 1."
     },
     {
       "declaration": "ClimbToSquare.orbitBlockState",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "The initial index is the unique block containing n, since Nat.sqrt is the floor root. In particular n=0 starts at (0,1)."
+      "justification": "The initial block is the floor root of n. orbitBlockState_valid advances this index by k, also when n starts exactly on a square."
     },
     {
       "declaration": "ClimbToSquare.orbitBlockState_rec",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "This static warning points to a rational subtraction. The two hands and natural modulus are cast to ℚ before taking the difference. In the separate natural jump the crossing bound prevents underflow."
+      "justification": "Both hands and the natural modulus are cast into ℚ before subtraction. The static warning concerns rational subtraction. The implementation uses Nat.cast_sub with a proved bound on the underlying jump."
     },
     {
       "declaration": "ClimbToSquare.paper_prop1_structure",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "The door test uses the floor root on every block, so d=s selects precisely s²+s even in block zero. The same root gives the odd clock modulus."
+      "justification": "The floor root in the door test picks the block containing n by sqrt_eq_iff. A square has zero excess, so this test includes n = 0 and excludes positive square inputs."
     },
     {
       "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Integer roots of n and T(n) label their unique half-open blocks. The disjunction permits staying or advancing once, and the exit filter selects only the latter."
+      "justification": "sqrt_step_eq_or_succ bounds the floor root change by zero or one. The exit filter selects exactly the successor block via sqrt_eq_iff."
     },
     {
       "declaration": "ClimbToSquare.paper_prop2_chains_blocks",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "Both the non-image characterization and the unbounded-visits equivalence require r ≥ 1 before using r²−1. The source predicate has the same guard."
+      "justification": "The omitted-image and repeated-visit clauses both bind r ≥ 1. Neither r²−1 expression underflows, including the chain of zero."
     },
     {
       "declaration": "ClimbToSquare.paper_prop3_exact_families",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "For k ≥ 1, 2^k−1 ≥ 1. For k ≥ 2, 2^k ≥ k+2 by induction, so both 2^k−2 and 2^k−k are at least two and squaring the latter permits subtracting one."
+      "justification": "With k ≥ 1 the Mersenne root is positive. With k ≥ 2, 2^k ≥ 4 and 2^k > k protect both further roots and the subtraction of one from the squared deficit root."
     },
     {
       "declaration": "ClimbToSquare.paper_thm4_no_periodic_branch_pattern",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The static match is in the general recurrence over ℚ. A negative right side cannot equal a cast natural hand. Saturating it at zero would incorrectly admit zero hands forever with growing positive moduli."
+      "justification": "In the general recurrence every h and m term is coerced into ℚ. A negative right side would violate the equality to a nonnegative hand, never reset it to zero. The affine equality also uses ℚ."
     },
     {
       "declaration": "ClimbToSquare.plusTwoStep",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Floor roots are defined even at zero, where the variant returns two. Off squares the root still selects the correct base square."
+      "justification": "The total floor root selects the unique block even at n = 0. At a square the formula gives n+2."
     },
     {
       "declaration": "ClimbToSquare.plusTwoStep",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The bound s² ≤ n makes the excess n−s² exact before the outer addition of two. At a square the result is n+2."
+      "justification": "sqrt_eq_iff gives (Nat.sqrt n)² ≤ n. The natural difference equals the full excess before the addition of two."
     },
     {
       "declaration": "ClimbToSquare.sourceFinset",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The inclusive interval starts at one. Thus every image r²−1 is exact and distinct, including both 0 and (s+1)²−1."
+      "justification": "The image is taken only over the closed interval from 1 to s+1. Every r there satisfies r² ≥ 1, including the singleton case s = 0."
     },
     {
       "declaration": "ClimbToSquare.step",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "Nat.sqrt is total and singles out the block whose base is subtracted. It changes at the next square itself, so T there adds exactly one."
+      "justification": "The floor root uses the lower endpoint of the half-open block, so T starts a new block calculation exactly at each square."
     },
     {
       "declaration": "ClimbToSquare.step",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "Since s² ≤ n, the formula on a block is exactly s²+2d+1. No negative excess can become a false zero."
+      "justification": "The inequality (Nat.sqrt n)² ≤ n makes the difference exact. step_eq_add_leftover_add_one gives the intended positive increment even at zero."
     },
     {
       "declaration": "ClimbToSquare.toClock",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "For the floor root s, d ranges from zero through 2s. Thus 1 ≤ d+1 ≤ 2s+1 and even zero gives a valid clock (1,1)."
+      "justification": "The total floor root s yields the odd size 2s+1. The excess bound makes the hand valid, with (1,1) at zero."
     },
     {
       "declaration": "ClimbToSquare.twiceStep",
       "kind": "junk_value_api",
       "disposition": "benign",
-      "justification": "The floor root is total and supplies the same base as T. For example the root of 7 is 2, giving the distinct output 13."
+      "justification": "Nat.sqrt gives s with s² ≤ n < (s+1)². Thus the doubled quantity is measured from the largest square at most n."
     },
     {
       "declaration": "ClimbToSquare.twiceStep",
       "kind": "nat_truncating_sub",
       "disposition": "benign",
-      "justification": "The root bound gives n−s² ≥ 0 before doubling. Hence the rule is s²+3d on the entire block, fixing its left endpoint."
+      "justification": "The difference n−s² is nonnegative by sqrt_eq_iff before multiplication by two. The rule fixes squares and uses twice the exact excess elsewhere."
     }
   ],
   "domain_model_checks": [
     {
       "decl": "ClimbToSquare.step",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, climb T on the nonnegative integers",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 1, climb map",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The input s²+d with 0 ≤ d ≤ 2s goes to s²+2d+1, including 0 → 1."
+      "notes": "On every natural n = s²+d with 0 ≤ d ≤ 2s the result is s²+2d+1. Iteration continues after square visits."
     },
     {
       "decl": "ClimbToSquare.IsSquare",
       "discipline": "pure-math",
-      "canonical_reference": "Natural perfect squares, as used in the door criterion of Proposition 1",
+      "canonical_reference": "Natural perfect squares, Mathlib IsSquare on ℕ",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "An existential natural square root includes zero. The separate instance decides the same predicate."
+      "notes": "Existence of a natural root agrees by symmetry of equality. Zero is included."
     },
     {
       "decl": "ClimbToSquare.clockStep",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, growing odd clock transition",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 1(3), growing clock",
       "restrictions": [
-        "The clock interpretation uses odd m and 1 ≤ h ≤ m. The function itself is total on pairs."
+        "Clock conjugacy concerns readings with odd m and 1 ≤ h ≤ m."
       ],
       "stated_in": [
         "theorem"
       ],
       "fidelity": "qualified",
-      "notes": "Doubling retains the modulus through equality. A wrap subtracts the old modulus once and increases it by two."
+      "notes": "The total map doubles at 2h ≤ m and otherwise subtracts the old modulus and raises it by two. Equality cannot occur on odd clocks."
     },
     {
       "decl": "ClimbToSquare.toClock",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, growing clock coordinates",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 1(3), clock coordinates",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Hand d+1 and odd modulus 2s+1 give valid readings on all inputs. The door has hand s+1."
+      "notes": "All naturals encode to (d+1,2s+1), with bounds from the square interval. The minimum pair is (1,1)."
     },
     {
       "decl": "ClimbToSquare.leftover",
       "discipline": "pure-math",
-      "canonical_reference": "Square excess in the block decomposition n=s²+d",
+      "canonical_reference": "Euclidean floor square root, s² ≤ n < (s+1)²",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The floor root makes this the exact remainder above the block base, with both bounds attained."
+      "notes": "The excess n−s² lies in [0,2s] and reconstructs n without loss."
     },
     {
       "decl": "ClimbToSquare.brocardStep",
       "discipline": "pure-math",
-      "canonical_reference": "Brocard walk W in Proposition 1 and README.md, OEIS A094761",
+      "canonical_reference": "Brocard walk, OEIS A094761 and Proposition 1(4)",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Adds one excess to n. The nonsquare condition applies to non-landing and the shifted orbit identity. W itself accepts squares and fixes them."
+      "notes": "W adds d without the extra unit and fixes squares. The shift theorem separately requires nonsquare x+1."
     },
     {
       "decl": "ClimbToSquare.plusTwoStep",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, variant n+d+2",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 1(4), additive variant",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Adds two after adding the excess, so every input is covered, including squares."
+      "notes": "Adds the same excess and two on the entire natural domain."
     },
     {
       "decl": "ClimbToSquare.ClimbToSquareConjecture",
       "discipline": "pure-math",
-      "canonical_reference": "Conjecture 6, universal landing component described in README.md",
+      "canonical_reference": "The Climb to a Square, version 3, Conjecture 6, universal landing clause",
       "restrictions": [
-        "Only universal landing is defined. The survival and density conjectures are outside this predicate."
+        "Only universal landing is defined. The statistical companions lie outside this proposition."
       ],
       "stated_in": [
-        "README.md",
         "scope"
       ],
       "fidelity": "qualified",
-      "notes": "Every natural start has a square iterate at some nonnegative time. Proposition 1 and Proposition 2 supply equivalences only."
+      "notes": "All starts include zero and iteration permits time zero. The equivalences do not establish the proposition."
     },
     {
       "decl": "ClimbToSquare.twiceStep",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, variant n+2d and README.md, OEIS A094766",
+      "canonical_reference": "OEIS A094766 and Proposition 1(4), quadratic orbit contrast",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Twice the excess is added to n, giving the stated quadratic family for k ≥ 1 without restricting the map to that family."
+      "notes": "Adds twice the excess on all naturals. The lower bound k ≥ 1 belongs to the exhibited orbit family."
     },
     {
       "decl": "ClimbToSquare.sourceFinset",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 2, sources born through block s",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 2(2), sources through block s",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The image over 1 through s+1 gives exactly the sources up to the last point of this block."
+      "notes": "The closed root interval 1 through s+1 includes both the initial source and the newest one. chains_in_block_eq_sources identifies the resulting set."
     },
     {
       "decl": "ClimbToSquare.blockFinset",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 2, square-root block B_s",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 2(2), square interval B_s",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The lower square is included and the upper square excluded. This gives 2s+1 elements even for s=0."
+      "notes": "The lower endpoint is included and the next square excluded, giving 2s+1 elements even for s = 0."
     },
     {
       "decl": "ClimbToSquare.orbitBlockExp",
       "discipline": "pure-math",
-      "canonical_reference": "Theorem 4, crossing length e_k",
+      "canonical_reference": "The Climb to a Square, version 3, Theorem 4, number of steps to cross a block",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "The minimal pre-wrap exponent plus one counts the final crossing step. At k=0 it counts from the supplied n."
+      "notes": "The minimum doubling exponent plus one counts the wrap. The first segment begins at the given n. step_iterate_orbitBlockTime ties cumulative durations to T."
     },
     {
       "decl": "ClimbToSquare.blockWrapExp",
       "discipline": "pure-math",
-      "canonical_reference": "Theorem 4, least doubling count before crossing",
+      "canonical_reference": "The Climb to a Square, version 3, Theorem 4, first pre-wrap hand",
       "restrictions": [
-        "The interpretation as a pre-wrap count uses 1 ≤ h ≤ 2s+1 as in blockWrapExp_spec."
+        "The two-sided clock bound requires 1 ≤ h ≤ 2s+1."
       ],
       "stated_in": [
         "theorem"
       ],
       "fidelity": "qualified",
-      "notes": "Nat.find uses the threshold s+1. At h=0 the factor max(1,h) makes the search total. A hand already at threshold needs zero preliminary doublings."
+      "notes": "The least j attaining s+1 has h·2^j ≤ 2s+1 for valid hands by minimality. The total extension searches with max 1 h."
     },
     {
       "decl": "ClimbToSquare.orbitBlockState",
       "discipline": "pure-math",
-      "canonical_reference": "Theorem 4, orbit sampled at block changes",
+      "canonical_reference": "The Climb to a Square, version 3, Theorem 4, successive block states",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Iteration starts at the actual input, including mid-block starts. The index is the initial floor root plus k. The implementation links this state to T via step_iterate_orbitBlockTime."
+      "notes": "The initial pair is (floor √n,d+1). orbitBlockState_valid and step_iterate_orbitBlockTime give the block index and decoded orbit point for every n,k."
     },
     {
       "decl": "ClimbToSquare.blockJumpState",
       "discipline": "pure-math",
-      "canonical_reference": "Theorem 4, crossing from block s to s+1",
+      "canonical_reference": "The Climb to a Square, version 3, Theorem 4, transition to the next block",
       "restrictions": [
-        "Clock dynamics concern states with 1 ≤ h ≤ 2s+1 as guaranteed by orbitBlockState_valid."
+        "The orbit interpretation uses states with 1 ≤ h ≤ 2s+1."
       ],
       "stated_in": [
         "theorem"
       ],
       "fidelity": "qualified",
-      "notes": "The product uses h, then subtracts the old modulus. The valid range is preserved. At h=0 natural subtraction instead returns zero."
+      "notes": "The first coordinate is the block index. The next hand is 2^(j+1)h−(2s+1), positive on valid states. An invalid zero hand stays zero."
     },
     {
       "decl": "ClimbToSquare.fromClock",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 1, decoding a growing clock",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 1(3), inverse clock coordinates",
       "restrictions": [
-        "The inverse law on pairs assumes odd m and 1 ≤ h ≤ m."
+        "Encoding after decoding recovers pairs with odd m and 1 ≤ h ≤ m."
       ],
       "stated_in": [
         "theorem"
       ],
       "fidelity": "qualified",
-      "notes": "The odd modulus recovers s by exact division and h−1 recovers the excess. On invalid pairs the total formula may identify distinct inputs."
+      "notes": "Odd m makes (m−1) divided by two exact. Off that domain total natural arithmetic can round or clip and need not recover the pair."
     },
     {
       "decl": "ClimbToSquare.IsSource",
       "discipline": "pure-math",
-      "canonical_reference": "Proposition 2, characterization of the complement of the range of T",
+      "canonical_reference": "The Climb to a Square, version 3, Proposition 2(1), complement of the image of T",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Precisely the predecessors of positive squares, including zero. The range theorem independently identifies these with missing values."
+      "notes": "The explicit form r²−1 for positive roots is equivalent to absence of a predecessor by not_mem_range_step_iff."
     }
   ],
   "scope": {
-    "summary": "The 34 compared theorem statements in Challenge.lean cover 5 of 5 proved main results in the supplied catalog through 29 individual statements and 5 overlapping bundles. One proved existence helper is additional. The universal conjecture and its statistical companions remain open. The extended census is external. Archived local full-kernel evidence covers the ClimbToSquare implementation library and ClimbToSquare/Verify.lean.",
+    "summary": "The 34 selected statements cover 5 of 5 proved main results through 29 individual theorems and five overlapping bundles. One additional existence lemma is proved. Of 37 catalog entries, 35 are exact and two remain outside Lean.",
     "disclosures": [
-      "Challenge.lean contains 34 intentional sorry placeholders and proves blockWrapExp_exists. I compared the public definitions, instance and statement headers with the implementation sources. I inspected the imports in Solution.lean and the 34 selections in comparator.json. Palomar Comparator verification remains pending. No wrapper build or Comparator result is certified here.",
-      "I matched the 155 declarations listed in ClimbToSquare/Verify.lean against ClimbToSquare/axioms.out and checked the archived receipt.json input hashes and output digest. Only propext, Classical.choice and Quot.sound occur. This audit did not repeat the Lean build.",
-      "ClimbToSquare/Sanity.lean contains 35 calibration tests, 12 hypothesis-satisfiability witnesses discharging theorem premises and 12 binder-inhabitation checks for unconditional declarations. Eleven statements have no outer binders. I checked the tests separately from the 155 axiom reports.",
-      "The Brocard shift requires a nonsquare successor. The affine exclusion requires matching periodic exponents on the whole tail. The six timed square transitions assert visits only. The induced first-landing map is injective where defined.",
-      "The formal census covers n < 10000 with positive time. Conjecture 6 defines only universal landing in Lean. Proposition 7 below 100001² and its empirical measurements are outside Lean. Neither unformalized entry supplies an assumption to the proved results."
+      "Archived local full-kernel evidence covers the implementation library and Verify.lean with 155 queries, no sorry or native_decide and only propext, Classical.choice and Quot.sound as dependencies. This assessment used archived evidence without a new build.",
+      "Challenge.lean intentionally has 34 sorry placeholders and one proved helper. Solution.lean re-exports the proofs. Independent Palomar Comparator checking remains pending. No wrapper build digest or Comparator report is certified here.",
+      "Conjecture 6 remains open. Only universal landing is defined. The statistical companions lie outside this proposition. The Brocard and source-chain equivalences concern universal landing alone. Injectivity concerns first positive returns where they exist.",
+      "Clock inversion concerns odd m and 1 ≤ h ≤ m. Block jumps on actual orbits use 1 ≤ h ≤ 2s+1. The affine exclusion assumes a periodic branch pattern and samples at K+kP.",
+      "Lean gives a positive square time for every n < 10,000. The separate bound n ≤ 3,000 allows time zero. The six square visits assert elapsed times without a minimality clause. Proposition 7 below 100,001² and the empirical survival tail are external computations.",
+      "Sanity includes 17 affirmative and 18 negative calibrations, 12 premise witnesses and 12 unconditional binder checks. No finite test proves universal landing."
     ]
-  },
-  "shipped_source_files": 10
+  }
 }
