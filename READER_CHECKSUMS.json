@@ -656,14 +656,6 @@
       "reader_sha256": "1df3d3365a18af2698c7adda973b5c4b71f92cd92d10ad414d3ddce5fa5cf219",
       "reader_lines": 117,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "seat-receipts/blind-audit-climb-13b62b-20261219T103518Z.json",
-      "source_sha256": "43b259c39eae0aee4a82c94c7db257b27128873afde977dca7757cf0f9b92200",
-      "source_lines": 36,
-      "reader_sha256": "14159ce2c7613cef605dd24985ffa1448adedc9db5965ff63070e97ede5859f3",
-      "reader_lines": 32,
-      "summary": "standalone reader metadata export; reader prose normalized; relative paths normalized"
     }
   ]
 }
